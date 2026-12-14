@@ -130,25 +130,52 @@ main{padding:0 16px}
 /* lesson grid */
 .glegend{margin:0 2px 10px;flex-wrap:wrap;gap:6px 12px}
 .glegend i{font-style:normal}
-.lgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-@media (max-width:340px){.lgrid{grid-template-columns:repeat(4,1fr)}}
-@media (min-width:480px){.lgrid{grid-template-columns:repeat(6,1fr)}}
-.tile{position:relative;aspect-ratio:1;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .12s;overflow:hidden}
-.tile:active{transform:scale(.92)}
-.tile b{font-size:23px;font-weight:800;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.tile small{font-size:10.5px;line-height:1.2;font-weight:600;opacity:.85}
-.tile .mk{position:absolute;top:4px;right:5px;min-width:15px;height:15px;border-radius:99px;font-size:9.5px;font-weight:800;line-height:15px;text-align:center;padding:0 3px}
-.tile.s-new{background:var(--paper);color:var(--navy);border:1.5px solid #e2d7c2;box-shadow:0 2px 6px rgba(21,53,107,.05)}
-.tile.s-new small{color:#a0947f;opacity:1}
-.tile.s-mem{background:var(--navy);color:#fff;box-shadow:0 3px 0 var(--navy-d),0 4px 10px rgba(21,53,107,.15)}
-.tile.s-mem small{color:#c9d5ec}
-.tile.s-mem .mk{background:rgba(255,255,255,.16);color:#fff}
-.tile.s-due{background:var(--yellow);color:#3a2c00;box-shadow:0 3px 0 #d4a51c,0 4px 10px rgba(212,165,28,.25)}
-.tile.s-due .mk{background:rgba(58,44,0,.14)}
-.tile.s-late{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-d),0 4px 10px rgba(226,64,42,.25)}
-.tile.s-late .mk{background:rgba(255,255,255,.2)}
-.tile.s-done{background:linear-gradient(145deg,#1d4486,var(--navy));color:var(--yellow);box-shadow:0 3px 0 var(--navy-d),0 4px 10px rgba(21,53,107,.18);border:1.5px solid var(--yellow)}
-.tile.s-done .mk{color:var(--yellow);font-size:12px;top:3px}
+.glegend .hb{display:inline-block;background:var(--red);color:#fff;border-radius:5px;font-size:10px;font-weight:800;line-height:15px;padding:0 4px;margin-right:4px}
+.filters button.hf.on{background:var(--red);border-color:var(--red)}
+.filters button .n{display:inline-block;margin-left:4px;font-size:11.5px;opacity:.8}
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:620px){.lgrid{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;min-height:124px;border-radius:18px;padding:13px 14px 12px;display:flex;flex-direction:column;align-items:stretch;text-align:left;transition:transform .12s;overflow:hidden}
+.tile:active{transform:scale(.97)}
+.tile .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:32px}
+.tile .no{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .no em{font-style:normal;font-size:11px;font-weight:700;margin-right:2px;opacity:.6;vertical-align:2px}
+.tile .ten{font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.25;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tile .tzh{font-family:var(--kai);font-size:13.5px;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.tile .ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:9px}
+.tile .st{font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 7px;line-height:18px;white-space:nowrap}
+.tile .rv{display:flex;gap:3px;flex:none}
+.tile .rv i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.22}
+.tile .rv i.f{opacity:.95}
+.tile .hb{position:absolute;top:9px;right:9px;border-radius:8px;background:var(--red);color:#fff;font-size:12px;font-weight:900;line-height:1;padding:5px 9px 6px;border-radius:0 18px 0 12px;box-shadow:-1px 1px 0 rgba(0,0,0,.06);letter-spacing:.05em}
+.tile .hb{background:var(--red);color:#fff;border:1.5px solid rgba(255,255,255,.9);padding:3px 6px 4px}
+.tile.s-late .hb{background:#fff;color:var(--red);border-color:#fff}
+.tile.hard{outline:2px solid rgba(226,64,42,.0)}
+.tile.s-new{background:var(--paper);color:var(--navy);border:1.5px solid #e2d7c2;box-shadow:0 2px 8px rgba(21,53,107,.06)}
+.tile.s-new .tzh{color:#5b5347}
+.tile.s-new .st{background:#efe7d7;color:#7a6c55}
+.tile.s-mem{background:linear-gradient(150deg,#1b3f7d,var(--navy));color:#fff;box-shadow:0 3px 0 var(--navy-d),0 6px 14px rgba(21,53,107,.16)}
+.tile.s-mem .tzh{color:#d6dff0}
+.tile.s-mem .st{background:rgba(255,255,255,.14);color:#fff}
+.tile.s-due{background:linear-gradient(150deg,#f6cd45,var(--yellow));color:#3a2c00;box-shadow:0 3px 0 #d4a51c,0 6px 14px rgba(212,165,28,.25)}
+.tile.s-due .st{background:rgba(58,44,0,.13);color:#3a2c00}
+.tile.s-late{background:linear-gradient(150deg,#ea5239,var(--red));color:#fff;box-shadow:0 3px 0 var(--red-d),0 6px 14px rgba(226,64,42,.25)}
+.tile.s-late .st{background:rgba(255,255,255,.2);color:#fff}
+.tile.s-done{background:linear-gradient(150deg,#1d4486,var(--navy));color:var(--yellow);box-shadow:0 3px 0 var(--navy-d),0 6px 14px rgba(21,53,107,.18);border:1.5px solid var(--yellow)}
+.tile.s-done .tzh{color:#f4e3a8}
+.tile.s-done .st{background:var(--yellow);color:#3a2c00}
+/* hard toggle in sheet */
+.hrow{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--cream2);border:1.5px solid var(--line)}
+.hrow.on{background:#fde9e4;border-color:#f3bdb2}
+.hrow .hi{flex:none;width:34px;height:34px;border-radius:10px;background:#ece3d2;color:#8a7a60;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.hrow.on .hi{background:var(--red);color:#fff}
+.hrow .hm{flex:1;min-width:0}
+.hrow .hm b{display:block;font-size:15px}
+.hrow .hm span{font-size:12.5px;color:var(--muted)}
+.sw{flex:none;width:50px;height:30px;border-radius:99px;background:#d9cfbd;position:relative;transition:background .2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw.on{background:var(--red)}
+.sw.on::after{transform:translateX(20px)}
 
 /* lesson list */
 .toolbar{position:sticky;top:0;z-index:5;background:var(--cream);padding:12px 0 8px;margin-top:8px}
@@ -156,9 +183,9 @@ main{padding:0 16px}
 .seg{display:flex;background:#e8dfcd;border-radius:14px;padding:4px}
 .seg button{flex:1;height:38px;border-radius:11px;font-weight:700;color:#6b5f4c;font-size:15px}
 .seg button.on{background:var(--paper);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.filters{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;height:32px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);font-size:13.5px;color:#5d554a;font-weight:600}
+.filters button{flex:none;height:32px;padding:0 11px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);font-size:13.5px;color:#5d554a;font-weight:600}
 .filters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .search{margin-top:10px;width:100%;height:42px;border-radius:13px;border:1.5px solid var(--line);background:var(--paper);padding:0 14px;font-size:15px;outline:none;color:var(--ink)}
 .search:focus{border-color:var(--navy)}
@@ -309,7 +336,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const validDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && fmt(parse(s)) === s;
 
 /* ---------- state ---------- */
-function emptyState() { return { v: 1, lessons: {}, log: [] }; }
+function emptyState() { return { v: 1, lessons: {}, hard: {}, log: [] }; }
 let state = load();
 let undoStack = [];
 function sanitize(o) {
@@ -323,6 +350,7 @@ function sanitize(o) {
     while (rv.length < NREV) rv.push(null);
     st.lessons[id] = { m: r.m, r: rv.map(x => validDate(x) ? x : null) };
   }
+  if (o.hard && typeof o.hard === 'object' && !Array.isArray(o.hard)) for (const id in o.hard) if (byId[id] && o.hard[id]) st.hard[id] = 1;
   if (Array.isArray(o.log)) st.log = o.log.filter(e => e && typeof e.t === 'number').slice(-500);
   return st;
 }
@@ -382,6 +410,15 @@ function clearReview(id, k) { // 取消第 k 次复习（及其之后的）
   for (let i = k; i < NREV; i++) r.r[i] = null;
   logEvent('unrev', id, { k }); save(); render(); openSheet(id);
   toast('已取消第' + (k + 1) + '次复习');
+}
+const isHard = id => !!(state.hard && state.hard[id]);
+function toggleHard(id) {
+  if (!byId[id]) return;
+  snapshot('已修改难点');
+  if (!state.hard) state.hard = {};
+  if (state.hard[id]) delete state.hard[id]; else state.hard[id] = 1;
+  logEvent('hard', id); save(); render(); if (sheetId) openSheet(id);
+  toast('第' + byId[id].n + '课 ' + (isHard(id) ? '已标为难点' : '已取消难点'));
 }
 function resetLesson(id) {
   if (!rec(id)) return;
@@ -518,8 +555,9 @@ function renderToday() {
 /* ---------- lessons ---------- */
 let bookTab = 3, filter = 'all', query = '';
 function renderLessons() {
+  const hardN = LESSONS.filter(l => l.book === bookTab && isHard(l.id)).length;
   let h = '<div class="toolbar"><div class="seg"><button data-book="3" class="' + (bookTab === 3 ? 'on' : '') + '">第三册 · 60 课</button><button data-book="4" class="' + (bookTab === 4 ? 'on' : '') + '">第四册 · 48 课</button></div>' +
-    '<div class="filters">' + [['all', '全部'], ['new', '未背'], ['doing', '复习中'], ['due', '该复习'], ['done', '已牢记']].map(([k, n]) => '<button data-filter="' + k + '" class="' + (filter === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
+    '<div class="filters">' + [['all', '全部'], ['new', '未背'], ['doing', '复习中'], ['due', '该复习'], ['done', '已牢记'], ['hard', '难点']].map(([k, n]) => '<button data-filter="' + k + '" class="' + (k === 'hard' ? 'hf ' : '') + (filter === k ? 'on' : '') + '">' + n + (k === 'hard' && hardN ? '<span class="n">' + hardN + '</span>' : '') + '</button>').join('') + '</div>' +
     '<input class="search" id="search" placeholder="搜索课号、英文或中文标题" value="' + esc(query) + '"></div>';
   const t = today(), q = query.trim().toLowerCase();
   const list = LESSONS.filter(l => l.book === bookTab).filter(l => {
@@ -528,30 +566,34 @@ function renderLessons() {
     if (filter === 'doing' && (!p || p.mastered)) return false;
     if (filter === 'done' && !(p && p.mastered)) return false;
     if (filter === 'due' && !(p && !p.mastered && p.nextDue <= t)) return false;
+    if (filter === 'hard' && !isHard(l.id)) return false;
     if (q && !(String(l.n) === q || l.en.toLowerCase().includes(q) || l.zh.includes(q))) return false;
     return true;
   });
   const all = LESSONS.filter(l => l.book === bookTab), mem = all.filter(l => rec(l.id)).length;
-  h += '<div class="grp"><b>' + (bookTab === 3 ? '第三册' : '第四册') + '</b><span>已背 ' + mem + ' / ' + all.length + '</span></div>';
-  if (!list.length) h += '<div class="card"><div class="empty"><p>这里没有符合条件的课文。</p></div></div>';
+  h += '<div class="grp"><b>' + (bookTab === 3 ? '第三册' : '第四册') + '</b><span>已背 ' + mem + ' / ' + all.length + (hardN ? ' · 难点 ' + hardN : '') + '</span></div>';
+  if (!list.length) h += '<div class="card"><div class="empty"><p>' + (filter === 'hard' ? '这一册还没有标为难点的课文。点开课文，打开“难点”开关即可。' : '这里没有符合条件的课文。') + '</p></div></div>';
   else {
-    h += '<div class="legend glegend"><span><i style="background:#fffdf8;box-shadow:0 0 0 1.5px #d9cdb6 inset"></i>未背</span><span><i style="background:var(--navy)"></i>已背</span><span><i style="background:var(--yellow)"></i>今天复习</span><span><i style="background:var(--red)"></i>逾期</span><span><i style="background:var(--navy);color:var(--yellow);font-size:9px;line-height:9px;text-align:center">★</i>已牢记</span></div>';
+    h += '<div class="legend glegend"><span><i style="background:#fffdf8;box-shadow:0 0 0 1.5px #d9cdb6 inset"></i>未背</span><span><i style="background:var(--navy)"></i>已背</span><span><i style="background:var(--yellow)"></i>今天复习</span><span><i style="background:var(--red)"></i>逾期</span><span><i style="background:var(--navy);color:var(--yellow);font-size:9px;line-height:9px;text-align:center">★</i>已牢记</span><span><b class="hb">难</b>难点</span></div>';
     h += '<div class="lgrid">';
     for (const l of list) {
-      const p = plan(l.id);
-      let st = 'new', mark = '', sub = '';
-      if (p && p.mastered) { st = 'done'; }
+      const p = plan(l.id), hd = isHard(l.id);
+      let st = 'new', label = '未背';
+      if (p && p.mastered) { st = 'done'; label = '★ 已牢记'; }
       else if (p) {
         const late = diff(p.nextDue, t);
-        if (late > 0) { st = 'late'; sub = '逾' + late + '天'; }
-        else if (late === 0) { st = 'due'; sub = '今天'; }
-        else { st = 'mem'; sub = (parse(p.nextDue).getMonth() + 1) + '/' + parse(p.nextDue).getDate(); }
-        const k = p.r.filter(Boolean).length; mark = k ? String(k) : '';
+        const md = (parse(p.nextDue).getMonth() + 1) + '/' + parse(p.nextDue).getDate();
+        if (late > 0) { st = 'late'; label = '逾期 ' + late + ' 天'; }
+        else if (late === 0) { st = 'due'; label = '今天复习'; }
+        else { st = 'mem'; label = '复习 ' + md; }
       }
-      const lab = { new: '未背', mem: '已背，下次复习 ' + sub, due: '今天复习', late: '逾期', done: '已牢记' }[st];
-      h += '<button class="tile s-' + st + '" data-open="' + l.id + '" aria-label="第' + l.n + '课 ' + esc(l.zh) + '，' + lab + '">' +
-        (st === 'done' ? '<span class="mk">★</span>' : (mark ? '<span class="mk">' + mark + '</span>' : '')) +
-        '<b>' + l.n + '</b><small>' + (st === 'new' ? '未背' : st === 'done' ? '已牢记' : sub) + '</small></button>';
+      let rv = '';
+      if (p) { rv = '<span class="rv">'; for (let k = 0; k < NREV; k++) rv += '<i class="' + (p.r[k] ? 'f' : '') + '"></i>'; rv += '</span>'; }
+      h += '<button class="tile s-' + st + (hd ? ' hard' : '') + '" data-open="' + l.id + '" aria-label="第' + l.n + '课 ' + esc(l.en) + '，' + label + (hd ? '，难点' : '') + '">' +
+        (hd ? '<span class="hb">难</span>' : '') +
+        '<span class="hd"><span class="no">' + l.n + '</span></span>' +
+        '<span class="ten en">' + esc(l.en) + '</span><span class="tzh">' + esc(l.zh) + '</span>' +
+        '<span class="ft"><span class="st">' + label + '</span>' + rv + '</span></button>';
     }
     h += '</div>';
   }
@@ -640,6 +682,8 @@ function openSheet(id) {
     }
     h += '</div><div class="foot"><button class="btn ghost" data-reset="' + id + '">恢复为未背</button><button class="btn" id="sheetClose">关闭</button></div>';
   }
+  const on = isHard(id);
+  h += '<div class="hrow' + (on ? ' on' : '') + '"><div class="hi">难</div><div class="hm"><b>' + (on ? '难点课文' : '标为难点') + '</b><span>' + (on ? '特别难或还不熟，需要多练' : '特别难、还不熟，需要多练') + '</span></div><button class="sw' + (on ? ' on' : '') + '" data-hard="' + id + '" role="switch" aria-checked="' + on + '" aria-label="难点"></button></div>';
   document.getElementById('sheetBody').innerHTML = h;
   document.getElementById('sheet').classList.add('on');
   document.getElementById('mask').classList.add('on');
@@ -668,7 +712,7 @@ function showTab(t) {
 function render() { renderSummary(); renderToday(); renderLessons(); renderTrack(); renderSet(); bindSet(); }
 
 /* ---------- backup ---------- */
-function backupObj() { return { app: 'nce34-recite', v: 1, exported: new Date().toISOString(), lessons: state.lessons, log: state.log }; }
+function backupObj() { return { app: 'nce34-recite', v: 1, exported: new Date().toISOString(), lessons: state.lessons, hard: state.hard || {}, log: state.log }; }
 function exportBackup() {
   const txt = JSON.stringify(backupObj(), null, 1);
   const name = '新概念背诵备份_' + today() + '.json';
@@ -721,6 +765,7 @@ document.addEventListener('click', e => {
   if (el.dataset.go) return showTab(el.dataset.go);
   if (el.dataset.book) { bookTab = +el.dataset.book; renderLessons(); return; }
   if (el.dataset.filter) { filter = el.dataset.filter; renderLessons(); return; }
+  if (el.dataset.hard) { toggleHard(el.dataset.hard); return; }
   if (el.dataset.mem) { const id = el.dataset.mem; closeSheet(); markMemorized(id); el.classList.add('pop'); return; }
   if (el.dataset.rev) {
     const id = el.dataset.rev, row = el.closest('.task');
