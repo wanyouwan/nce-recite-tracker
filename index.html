@@ -133,22 +133,23 @@ main{padding:0 16px}
 .glegend .hb{display:inline-block;background:var(--red);color:#fff;border-radius:5px;font-size:10px;font-weight:800;line-height:15px;padding:0 4px;margin-right:4px}
 .filters button.hf.on{background:var(--red);border-color:var(--red)}
 .filters button .n{display:inline-block;margin-left:4px;font-size:11.5px;opacity:.8}
-.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (min-width:620px){.lgrid{grid-template-columns:repeat(3,1fr)}}
-.tile{position:relative;min-height:124px;border-radius:18px;padding:13px 14px 12px;display:flex;flex-direction:column;align-items:stretch;text-align:left;transition:transform .12s;overflow:hidden}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:330px){.lgrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:620px){.lgrid{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;height:150px;border-radius:16px;padding:10px 10px 9px;display:flex;flex-direction:column;align-items:stretch;text-align:left;transition:transform .12s;overflow:hidden}
 .tile:active{transform:scale(.97)}
-.tile .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:32px}
-.tile .no{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;min-height:26px}
+.tile .no{font-size:24px;font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tile .no em{font-style:normal;font-size:11px;font-weight:700;margin-right:2px;opacity:.6;vertical-align:2px}
-.tile .ten{font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.25;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tile .ten{font-family:var(--serif);font-size:13.5px;font-weight:700;line-height:1.22;margin-top:6px;min-height:2.44em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .tile .tzh{font-family:var(--kai);font-size:13.5px;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
-.tile .ft{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:9px}
-.tile .st{font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 7px;line-height:18px;white-space:nowrap}
-.tile .rv{display:flex;gap:3px;flex:none}
-.tile .rv i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.22}
+.tile .ft{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:auto;padding-top:7px}
+.tile .st{font-size:10.5px;font-weight:800;border-radius:6px;padding:0 6px;line-height:17px;white-space:nowrap}
+.tile .rv{display:flex;gap:3px;flex:none;padding-left:2px}
+.tile .rv i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.22}
 .tile .rv i.f{opacity:.95}
-.tile .hb{position:absolute;top:9px;right:9px;border-radius:8px;background:var(--red);color:#fff;font-size:12px;font-weight:900;line-height:1;padding:5px 9px 6px;border-radius:0 18px 0 12px;box-shadow:-1px 1px 0 rgba(0,0,0,.06);letter-spacing:.05em}
-.tile .hb{background:var(--red);color:#fff;border:1.5px solid rgba(255,255,255,.9);padding:3px 6px 4px}
+.tile .hb{position:absolute;top:7px;right:7px;border-radius:7px;background:var(--red);color:#fff;font-size:12px;font-weight:900;line-height:1;padding:5px 9px 6px;border-radius:0 18px 0 12px;box-shadow:-1px 1px 0 rgba(0,0,0,.06);letter-spacing:.05em}
+.tile .hb{background:var(--red);color:#fff;border:1.5px solid rgba(255,255,255,.9);padding:2px 5px 3px;font-size:11px}
 .tile.s-late .hb{background:#fff;color:var(--red);border-color:#fff}
 .tile.hard{outline:2px solid rgba(226,64,42,.0)}
 .tile.s-new{background:var(--paper);color:var(--navy);border:1.5px solid #e2d7c2;box-shadow:0 2px 8px rgba(21,53,107,.06)}
@@ -588,11 +589,11 @@ function renderLessons() {
         else { st = 'mem'; label = '复习 ' + md; }
       }
       let rv = '';
-      if (p) { rv = '<span class="rv">'; for (let k = 0; k < NREV; k++) rv += '<i class="' + (p.r[k] ? 'f' : '') + '"></i>'; rv += '</span>'; }
+      rv = '<span class="rv"' + (p ? '' : ' style="visibility:hidden"') + '>'; for (let k = 0; k < NREV; k++) rv += '<i class="' + (p && p.r[k] ? 'f' : '') + '"></i>'; rv += '</span>';
       h += '<button class="tile s-' + st + (hd ? ' hard' : '') + '" data-open="' + l.id + '" aria-label="第' + l.n + '课 ' + esc(l.en) + '，' + label + (hd ? '，难点' : '') + '">' +
         (hd ? '<span class="hb">难</span>' : '') +
         '<span class="hd"><span class="no">' + l.n + '</span></span>' +
-        '<span class="ten en">' + esc(l.en) + '</span><span class="tzh">' + esc(l.zh) + '</span>' +
+        '<span class="ten en">' + esc(l.en) + '</span>' +
         '<span class="ft"><span class="st">' + label + '</span>' + rv + '</span></button>';
     }
     h += '</div>';
