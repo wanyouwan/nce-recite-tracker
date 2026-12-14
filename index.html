@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e2402a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="背诵打卡">
+<title>背诵打卡</title>
+<style>
+:root{
+  --red:#e2402a; --red-d:#c2321e; --yellow:#f2c230; --navy:#15356b; --navy-d:#0e254d;
+  --cream:#f2ece0; --cream2:#f8f4ec; --paper:#fffdf8; --ink:#1a1a1a; --muted:#7a7266;
+  --line:#e6dcc8; --green:#2f8f5b;
+  --shadow:0 1px 2px rgba(21,53,107,.05),0 6px 18px rgba(21,53,107,.07);
+  --kai:"Kaiti SC","STKaiti","KaiTi","楷体","LXGW WenKai","Noto Serif CJK SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --serif:"Times New Roman",Tinos,"Noto Serif",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font:inherit}
+.en{font-family:var(--serif)}
+.wrap{max-width:560px;margin:0 auto}
+
+/* hero */
+.hero{position:relative;background:var(--red);color:#fff;overflow:hidden;padding:calc(18px + env(safe-area-inset-top)) 20px 78px}
+.hero .nce{position:absolute;right:96px;top:-14px;font-family:var(--sans);font-weight:900;font-size:124px;line-height:1;letter-spacing:-.04em;color:rgba(246,240,227,.13);pointer-events:none}
+.hero .circle{position:absolute;right:-30px;top:22px;width:128px;height:128px;border-radius:50%;background:var(--yellow)}
+.hero .c34{position:absolute;right:34px;top:62px;font-weight:900;font-size:36px;color:#151515;letter-spacing:-.02em}
+.hero .eyebrow{font-size:11px;letter-spacing:.28em;font-weight:700;color:rgba(246,240,227,.9)}
+.hero h1{margin:6px 0 2px;font-family:var(--kai);font-weight:700;font-size:34px;letter-spacing:.08em;color:#f6f0e3}
+.hero .date{font-size:14px;color:rgba(246,240,227,.92)}
+
+body.compact .hero{padding-bottom:22px}
+body.compact .summary{display:none}
+body.compact .hero .circle{top:auto;bottom:-40px;right:-26px;width:110px;height:110px}
+body.compact .hero .c34{top:auto;bottom:22px;right:30px;font-size:30px}
+/* summary card overlapping hero */
+.summary{margin:-58px 16px 0;position:relative;background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px 14px;z-index:2}
+.srow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.big{font-weight:900;font-size:40px;line-height:1;color:var(--navy);letter-spacing:-.02em}
+.big small{font-size:18px;font-weight:700;color:var(--muted);margin-left:2px}
+.slabel{font-size:13px;color:var(--muted);margin-top:4px}
+.chips{display:flex;gap:8px}
+.chip{background:var(--cream2);border:1px solid var(--line);border-radius:14px;padding:6px 10px;text-align:center;min-width:64px}
+.chip b{display:block;font-size:20px;line-height:1.1;color:var(--navy)}
+.chip span{font-size:11px;color:var(--muted)}
+.chip.hot{background:#fde9e4;border-color:#f5c3b8}
+.chip.hot b{color:var(--red)}
+.bar{height:10px;background:#ece3d2;border-radius:99px;margin-top:14px;overflow:hidden;position:relative}
+.bar .bd{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,var(--navy),#2a55a0);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar .bm{position:absolute;top:0;bottom:0;left:0;background:var(--yellow);border-radius:99px;transition:width .5s}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:7px;align-items:center}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
+.streak{margin-left:auto;color:var(--ink);font-weight:600}
+.week{display:flex;gap:6px;margin-top:10px}
+.week div{flex:1;text-align:center}
+.week .d{height:26px;border-radius:8px;background:#efe7d8;display:flex;align-items:center;justify-content:center;font-size:12px;color:#a89f90;font-weight:700}
+.week .d.on{background:var(--navy);color:var(--yellow)}
+.week .d.today{box-shadow:0 0 0 2px var(--red) inset}
+.week .d.on.today{box-shadow:none;background:var(--red);color:#fff}
+.week small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+
+/* sections */
+main{padding:0 16px}
+.sec{margin-top:22px}
+.sec h2{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font-size:18px;font-weight:800;color:var(--navy)}
+.sec h2 .cnt{font-size:12px;font-weight:700;background:var(--navy);color:#fff;border-radius:99px;padding:1px 8px}
+.sec h2 .cnt.late{background:var(--red)}
+.card{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+
+/* task rows */
+.task{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.num{flex:none;width:44px;height:44px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy);color:#fff;line-height:1}
+.num small{font-size:9px;letter-spacing:.05em;opacity:.8;margin-bottom:2px}
+.num b{font-size:18px;font-weight:800}
+.num.b4{background:var(--red)}
+.info{flex:1;min-width:0}
+.info .t{font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+.info .z{font-family:var(--kai);font-size:15px;color:#4d463c;margin-top:1px}
+.meta{font-size:12.5px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}
+.meta span{white-space:nowrap}
+.tag{display:inline-block;border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:700;line-height:18px}
+.tag.late{background:var(--red);color:#fff}
+.tag.today{background:var(--yellow);color:#3a2c00}
+.tag.done{background:#e3f1e8;color:var(--green)}
+.tag.mem{background:var(--navy);color:var(--yellow)}
+.tag.new{background:#ece3d2;color:#6b5f4c}
+.act{flex:none;min-width:76px;height:46px;border-radius:14px;font-weight:800;font-size:15px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:4px;transition:transform .12s}
+.act:active{transform:scale(.94)}
+.act.mem{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-d)}
+.act.rev{background:var(--navy);color:#fff;box-shadow:0 3px 0 var(--navy-d)}
+.act.ok{background:#e3f1e8;color:var(--green);box-shadow:none}
+.act.fin{background:var(--yellow);color:#3a2c00;box-shadow:none}
+.task.leaving{animation:leave .35s ease forwards}
+@keyframes leave{to{opacity:0;transform:translateX(40px);max-height:0;padding-top:0;padding-bottom:0}}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* empty */
+.empty{padding:26px 20px 28px;text-align:center;color:var(--muted)}
+.empty .ico{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;position:relative}
+.empty .ico svg{width:32px;height:32px}
+.empty b{display:block;color:var(--navy);font-size:17px;margin-bottom:3px}
+.empty p{margin:0;font-size:14px}
+.empty .btn{margin-top:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:14px;font-weight:700;font-size:15px;background:var(--navy);color:#fff}
+.btn.ghost{background:var(--cream2);color:var(--navy);border:1.5px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn:active{transform:scale(.97)}
+
+/* upcoming */
+.up{padding:4px 14px}
+.up .u{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.up .u:first-child{border-top:0}
+.up .u span:first-child{color:var(--navy);font-weight:700;flex:none}
+.up .u span:last-child{color:#4d463c;text-align:right}
+
+/* lesson list */
+.toolbar{position:sticky;top:0;z-index:5;background:var(--cream);padding:12px 0 8px;margin-top:8px}
+.toolbar::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(var(--cream),rgba(242,236,224,0))}
+.seg{display:flex;background:#e8dfcd;border-radius:14px;padding:4px}
+.seg button{flex:1;height:38px;border-radius:11px;font-weight:700;color:#6b5f4c;font-size:15px}
+.seg button.on{background:var(--paper);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.filters{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;height:32px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);font-size:13.5px;color:#5d554a;font-weight:600}
+.filters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{margin-top:10px;width:100%;height:42px;border-radius:13px;border:1.5px solid var(--line);background:var(--paper);padding:0 14px;font-size:15px;outline:none;color:var(--ink)}
+.search:focus{border-color:var(--navy)}
+.grp{margin:14px 2px 8px;display:flex;align-items:baseline;gap:8px}
+.grp b{font-family:var(--kai);font-size:22px;color:var(--red);letter-spacing:.06em}
+.grp span{font-size:12.5px;color:var(--muted)}
+.lesson{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-top:1px solid var(--line)}
+.lesson:first-child{border-top:0}
+.lesson .info{cursor:pointer}
+.dots{display:flex;gap:4px;margin-top:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#e3dac8}
+.dots i.f{background:var(--navy)}
+.dots i.nx{background:var(--yellow);box-shadow:0 0 0 1.5px #d9a91a inset}
+.dots i.nx.late{background:var(--red);box-shadow:none}
+
+/* track */
+.cal{padding:14px}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .hd b{font-size:17px;color:var(--navy)}
+.cal .hd button{width:38px;height:38px;border-radius:12px;background:var(--cream2);color:var(--navy);font-size:20px;font-weight:700}
+.cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.cal .day{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:#4d463c;position:relative}
+.cal .day.has{background:#dfe6f3;color:var(--navy);font-weight:700}
+.cal .day.many{background:var(--navy);color:#fff}
+.cal .day.sel{box-shadow:0 0 0 2.5px var(--red) inset}
+.cal .day.td{color:var(--red);font-weight:800}
+.cal .day .n{font-size:9px;line-height:1;margin-top:1px;opacity:.85}
+.daydetail{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.daydetail .e{display:flex;gap:8px;padding:4px 0}
+.daydetail .e b{flex:none}
+.hist{padding:12px 14px;border-top:1px solid var(--line);cursor:pointer}
+.hist:first-child{border-top:0}
+.hist .top{display:flex;align-items:center;gap:10px}
+.hist .top .info .t{font-size:15.5px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tl span{font-size:12px;border-radius:8px;padding:2px 8px;background:var(--cream2);border:1px solid var(--line);color:#4d463c}
+.tl span.m{background:#fde9e4;border-color:#f5c3b8;color:var(--red-d);font-weight:700}
+.tl span.p{background:transparent;border-style:dashed;color:#9a9080}
+
+/* settings */
+.set{padding:16px}
+.set h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.set p{margin:0 0 12px;font-size:14px;color:#4d463c}
+.set .row{display:flex;gap:10px;flex-wrap:wrap}
+.help{padding:16px;font-size:14.5px;color:#3f3a33}
+.help h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.help ol,.help ul{margin:0 0 12px;padding-left:20px}
+.help li{margin:4px 0}
+.sched{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}
+.sched span{background:var(--yellow);color:#3a2c00;font-weight:800;border-radius:9px;padding:3px 9px;font-size:13px}
+.note{background:#fde9e4;border-left:4px solid var(--red);border-radius:8px;padding:8px 12px;font-size:13.5px}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,253,248,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:560px;margin:0 auto;display:flex}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 3px;color:#8a8070;font-size:11.5px;font-weight:700;border-radius:12px;position:relative}
+.tabs button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--red)}
+.tabs .badge{position:absolute;top:-2px;left:calc(50% + 9px);border:2px solid var(--paper);box-sizing:content-box;background:var(--red);color:#fff;font-size:10px;border-radius:99px;padding:0 5px;line-height:16px;min-width:16px}
+
+/* sheet */
+.mask{position:fixed;inset:0;background:rgba(14,25,48,.45);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;background:var(--paper);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;
+  transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:10px 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.sheet .grip{width:42px;height:5px;border-radius:9px;background:#ddd2bf;margin:2px auto 12px}
+.sheet .sh{max-width:560px;margin:0 auto}
+.sheet .top{display:flex;gap:12px;align-items:center}
+.sheet h3{margin:0;font-family:var(--serif);font-size:20px;line-height:1.25}
+.sheet .zh{font-family:var(--kai);font-size:16px;color:#4d463c}
+.steps{margin:16px 0 6px}
+.step{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.step .k{flex:none;width:34px;height:34px;border-radius:50%;background:#ece3d2;color:#6b5f4c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.step.done .k{background:var(--navy);color:#fff}
+.step.next .k{background:var(--yellow);color:#3a2c00}
+.step.next.late .k{background:var(--red);color:#fff}
+.step .m{flex:1;min-width:0}
+.step .m b{display:block;font-size:15px}
+.step .m span{font-size:13px;color:var(--muted)}
+.step input[type=date]{height:38px;border:1.5px solid var(--line);border-radius:10px;background:var(--cream2);padding:0 8px;font-size:14px;color:var(--ink);max-width:150px}
+.step .mini{height:36px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:700;background:var(--navy);color:#fff}
+.sheet .foot{display:flex;gap:10px;margin-top:14px}
+.sheet .foot .btn{flex:1}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:40;background:#1a1a1a;color:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:14px;align-items:center;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:all .25s;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:var(--yellow);font-weight:800;flex:none}
+.view{display:none}
+.view.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="nce">NCE</div>
+    <div class="circle"></div><div class="c34">3·4</div>
+    <div class="eyebrow">NEW CONCEPT ENGLISH</div>
+    <h1>背诵打卡</h1>
+    <div class="date" id="todayLabel"></div>
+  </header>
+  <section class="summary" id="summary"></section>
+
+  <main>
+    <div class="view" id="v-today"></div>
+    <div class="view" id="v-lessons"></div>
+    <div class="view" id="v-track"></div>
+    <div class="view" id="v-set"></div>
+  </main>
+</div>
+
+<nav class="tabs"><div class="in">
+  <button data-tab="today"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>今日<span class="badge" id="tabBadge" hidden></span></button>
+  <button data-tab="lessons"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>课文</button>
+  <button data-tab="track"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>轨迹</button>
+  <button data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>设置</button>
+</div></nav>
+
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet"><div class="grip"></div><div class="sh" id="sheetBody"></div></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastUndo">撤销</button></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+const LESSONS = [[3, 1, "A puma at large", "逃遁的美洲狮"], [3, 2, "Thirteen equals one", "十三等于一"], [3, 3, "An unknown goddess", "无名女神"], [3, 4, "The double life of Alfred Bloggs", "艾尔弗雷德·布洛格斯的双重生活"], [3, 5, "The facts", "确切数字"], [3, 6, "Smash-and-grab", "砸橱窗抢劫"], [3, 7, "Mutilated ladies", "残钞鉴别组"], [3, 8, "A famous monastery", "著名的修道院"], [3, 9, "Flying cats", "飞猫"], [3, 10, "The loss of the Titanic", "“泰坦尼克”号的沉没"], [3, 11, "Not guilty", "无罪"], [3, 12, "Life on a desert island", "荒岛生活"], [3, 13, "‘It’s only me’", "是我，别害怕"], [3, 14, "A noble gangster", "贵族歹徒"], [3, 15, "Fifty pence worth of trouble", "五十便士的麻烦"], [3, 16, "Mary had a little lamb", "玛丽有一头小羔羊"], [3, 17, "The longest suspension bridge in the world", "世界上最长的吊桥"], [3, 18, "Electric currents in modern art", "现代艺术中的电流"], [3, 19, "A very dear cat", "一只贵重的宝贝猫"], [3, 20, "Pioneer pilots", "飞行员的先驱"], [3, 21, "Daniel Mendoza", "丹尼尔·门多萨"], [3, 22, "By heart", "熟记台词"], [3, 23, "One man’s meat is another man’s poison", "各有所爱"], [3, 24, "A skeleton in the cupboard", "“家丑”"], [3, 25, "The Cutty Sark", "“卡蒂萨克”号帆船"], [3, 26, "Wanted: a large biscuit tin", "征购大饼干筒"], [3, 27, "Nothing to sell and nothing to buy", "不卖也不买"], [3, 28, "Five pounds too dear", "五镑也太贵"], [3, 29, "Funny or not?", "是否可笑？"], [3, 30, "The death of a ghost", "幽灵之死"], [3, 31, "A lovable eccentric", "可爱的怪人"], [3, 32, "A lost ship", "一艘沉船"], [3, 33, "A day to remember", "难忘的一天"], [3, 34, "A happy discovery", "幸运的发现"], [3, 35, "Justice was done", "伸张正义"], [3, 36, "A chance in a million", "百万分之一的机遇"], [3, 37, "The Westhaven Express", "威斯特海温快车"], [3, 38, "The first calendar", "最早的日历"], [3, 39, "Nothing to worry about", "不必担心"], [3, 40, "Who’s who", "真假难辨"], [3, 41, "Illusions of pastoral peace", "宁静田园生活的遐想"], [3, 42, "Modern cavemen", "现代洞穴人"], [3, 43, "Fully insured", "全保险"], [3, 44, "Speed and comfort", "又快捷又舒适"], [3, 45, "The power of the press", "新闻报道的威力"], [3, 46, "Do it yourself", "自己动手"], [3, 47, "Too high a price?", "代价太高？"], [3, 48, "The silent village", "沉默的村庄"], [3, 49, "The ideal servant", "理想的仆人"], [3, 50, "New Year resolutions", "新年的决心"], [3, 51, "Predicting the future", "预测未来"], [3, 52, "Mud is mud", "实事求是"], [3, 53, "In the public interest", "为了公众的利益"], [3, 54, "Instinct or cleverness?", "是本能还是机智？"], [3, 55, "From the earth: Greetings", "来自地球的问候"], [3, 56, "Our neighbour, the river", "河流，我们的邻居"], [3, 57, "Back in the old country", "重返故里"], [3, 58, "A spot of bother", "一点儿小麻烦"], [3, 59, "Collecting", "收藏"], [3, 60, "Too early and too late", "太早和太晚"], [4, 1, "Finding fossil man", "发现化石人"], [4, 2, "Spare that spider", "不要伤害蜘蛛"], [4, 3, "Matterhorn man", "马特霍恩山区人"], [4, 4, "Seeing hands", "能看见东西的手"], [4, 5, "Youth", "青年"], [4, 6, "The sporting spirit", "体育的精神"], [4, 7, "Bats", "蝙蝠"], [4, 8, "Trading standards", "贸易标准"], [4, 9, "Royal espionage", "王室谍报活动"], [4, 10, "Silicon valley", "硅谷"], [4, 11, "How to grow old", "如何安度晚年"], [4, 12, "Banks and their customers", "银行和顾客"], [4, 13, "The search for oil", "探寻石油"], [4, 14, "The Butterfly Effect", "蝴蝶效应"], [4, 15, "Secrecy in industry", "工业中的秘密"], [4, 16, "The modern city", "现代城市"], [4, 17, "A man-made disease", "人为的疾病"], [4, 18, "Porpoises", "海豚"], [4, 19, "The stuff of dreams", "话说梦的本质"], [4, 20, "Snake poison", "蛇毒"], [4, 21, "William S. Hart and the early ‘Western’ film", "威廉·S.哈特和早期的“西部”影片"], [4, 22, "Knowledge and progress", "知识和进步"], [4, 23, "Bird flight", "鸟的飞行方法"], [4, 24, "Beauty", "美"], [4, 25, "Non-auditory effects of noise", "噪音的非听觉效应"], [4, 26, "The past life of the earth", "地球上的昔日生命"], [4, 27, "The ‘Vasa’", "“瓦萨”号"], [4, 28, "Patients and doctors", "病人与医生"], [4, 29, "The hovercraft", "气垫船"], [4, 30, "Exploring the sea-floor", "海底勘探"], [4, 31, "The sculptor speaks", "雕塑家的语言"], [4, 32, "Galileo reborn", "伽利略的复生"], [4, 33, "Education", "教育"], [4, 34, "Adolescence", "青春期"], [4, 35, "Space odyssey", "太空探索"], [4, 36, "The cost of government", "政府的开支"], [4, 37, "The process of ageing", "衰老过程"], [4, 38, "Water and the traveller", "水和旅行者"], [4, 39, "What every writer wants", "作家之所需"], [4, 40, "Waves", "海浪"], [4, 41, "Training elephants", "训练大象"], [4, 42, "Recording an earthquake", "记录地震"], [4, 43, "Are there strangers in space?", "宇宙中有外星人吗？"], [4, 44, "Patterns of culture", "文化的模式"], [4, 45, "Of men and galaxies", "人和星系"], [4, 46, "Hobbies", "业余爱好"], [4, 47, "The great escape", "大逃亡"], [4, 48, "Planning a share portfolio", "规划股份投资"]];
+const KEY = 'nce34_recite_v1';
+const IV = [1, 2, 4, 7, 15, 30];          // 从背诵日算的天数
+const GAPS = IV.map((v, i) => i === 0 ? v : v - IV[i - 1]); // 1,1,2,3,8,15
+const NREV = IV.length;
+const byId = {};
+LESSONS.forEach((l, i) => { l.id = l[0] + '-' + l[1]; l.book = l[0]; l.n = l[1]; l.en = l[2]; l.zh = l[3]; l.idx = i; byId[l.id] = l; });
+
+/* ---------- dates (local) ---------- */
+let FAKE_TODAY = null;
+const pad = n => String(n).padStart(2, '0');
+const fmt = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = () => FAKE_TODAY || fmt(new Date());
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return fmt(d); };
+const diff = (a, b) => Math.round((parse(b) - parse(a)) / 86400000);
+const WD = ['日', '一', '二', '三', '四', '五', '六'];
+const cn = s => { const d = parse(s); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; };
+const cnY = s => { const d = parse(s); return (d.getFullYear() !== parse(today()).getFullYear() ? d.getFullYear() + '年' : '') + cn(s); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const validDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && fmt(parse(s)) === s;
+
+/* ---------- state ---------- */
+function emptyState() { return { v: 1, lessons: {}, log: [] }; }
+let state = load();
+let undoStack = [];
+function sanitize(o) {
+  const st = emptyState();
+  if (!o || typeof o !== 'object') return st;
+  const src = o.lessons && typeof o.lessons === 'object' ? o.lessons : {};
+  for (const id in src) {
+    if (!byId[id]) continue;
+    const r = src[id]; if (!r || !validDate(r.m)) continue;
+    const rv = Array.isArray(r.r) ? r.r.slice(0, NREV) : [];
+    while (rv.length < NREV) rv.push(null);
+    st.lessons[id] = { m: r.m, r: rv.map(x => validDate(x) ? x : null) };
+  }
+  if (Array.isArray(o.log)) st.log = o.log.filter(e => e && typeof e.t === 'number').slice(-500);
+  return st;
+}
+function load() { try { const s = localStorage.getItem(KEY); return s ? sanitize(JSON.parse(s)) : emptyState(); } catch (e) { return emptyState(); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { toast('保存失败，浏览器可能禁止了本地存储', false); } }
+function snapshot(desc) { undoStack.push(JSON.stringify(state)); if (undoStack.length > 30) undoStack.shift(); lastDesc = desc; }
+let lastDesc = '';
+
+/* ---------- schedule ---------- */
+function rec(id) { return state.lessons[id] || null; }
+function plan(id) {
+  const r = rec(id);
+  if (!r) return null;
+  let anchor = r.m, nextIdx = -1;
+  const due = [];
+  for (let i = 0; i < NREV; i++) {
+    if (r.r[i]) { due.push(null); anchor = r.r[i]; }
+    else { const d = addDays(anchor, GAPS[i]); due.push(d); anchor = d; if (nextIdx < 0) nextIdx = i; }
+  }
+  return { m: r.m, r: r.r, due, nextIdx, mastered: nextIdx < 0, nextDue: nextIdx < 0 ? null : due[nextIdx] };
+}
+function doneCount(id) { const r = rec(id); return r ? r.r.filter(Boolean).length : 0; }
+
+function logEvent(type, id, extra) { state.log.push(Object.assign({ t: Date.now(), d: today(), type, id }, extra || {})); if (state.log.length > 500) state.log.shift(); }
+
+function markMemorized(id, date) {
+  if (rec(id)) return;
+  snapshot('已标记背完');
+  state.lessons[id] = { m: date || today(), r: Array(NREV).fill(null) };
+  logEvent('mem', id); save(); render();
+  toast('第' + byId[id].n + '课 已记下，明天复习');
+}
+function markReview(id) {
+  const p = plan(id); if (!p || p.mastered) return;
+  snapshot('已标记复习');
+  state.lessons[id].r[p.nextIdx] = today();
+  logEvent('rev', id, { k: p.nextIdx }); save();
+  const np = plan(id);
+  render();
+  toast(np.mastered ? '第' + byId[id].n + '课 6 次复习全部完成，已牢记' : '第' + byId[id].n + '课 第' + (p.nextIdx + 1) + '次复习完成，下次 ' + cn(np.nextDue));
+}
+function undo() {
+  if (!undoStack.length) { toast('没有可撤销的操作', false); return; }
+  state = sanitize(JSON.parse(undoStack.pop())); save(); render(); hideToast();
+  if (sheetId) openSheet(sheetId);
+}
+function setDate(id, k, val) { // k = -1 memorize date, else review index
+  const r = rec(id); if (!r || !validDate(val)) return;
+  snapshot('已修改日期');
+  if (k < 0) r.m = val; else r.r[k] = val;
+  logEvent('edit', id, { k }); save(); render(); openSheet(id);
+  toast('日期已改为 ' + cn(val));
+}
+function clearReview(id, k) { // 取消第 k 次复习（及其之后的）
+  const r = rec(id); if (!r) return;
+  snapshot('已取消复习');
+  for (let i = k; i < NREV; i++) r.r[i] = null;
+  logEvent('unrev', id, { k }); save(); render(); openSheet(id);
+  toast('已取消第' + (k + 1) + '次复习');
+}
+function resetLesson(id) {
+  if (!rec(id)) return;
+  if (!confirm('把第' + byId[id].n + '课恢复为“未背”？这一课的记录会清掉，可以用撤销找回。')) return;
+  snapshot('已恢复为未背');
+  delete state.lessons[id]; logEvent('reset', id); save(); render(); closeSheet();
+  toast('第' + byId[id].n + '课 已恢复为未背');
+}
+
+/* ---------- stats ---------- */
+function activityDates() {
+  const s = new Set();
+  for (const id in state.lessons) { const r = state.lessons[id]; s.add(r.m); r.r.forEach(x => x && s.add(x)); }
+  return s;
+}
+function streak() {
+  const s = activityDates(); const t = today(); let d = s.has(t) ? t : addDays(t, -1), n = 0;
+  while (s.has(d)) { n++; d = addDays(d, -1); }
+  return n;
+}
+function eventsByDate() {
+  const m = {};
+  const add = (d, e) => { (m[d] = m[d] || []).push(e); };
+  for (const id in state.lessons) {
+    const r = state.lessons[id];
+    add(r.m, { id, k: -1 });
+    r.r.forEach((x, i) => { if (x) add(x, { id, k: i }); });
+  }
+  return m;
+}
+function dueList() {
+  const t = today(), out = [];
+  for (const l of LESSONS) {
+    const p = plan(l.id); if (!p || p.mastered) continue;
+    if (p.nextDue <= t) out.push({ l, p, late: diff(p.nextDue, t) });
+  }
+  out.sort((a, b) => b.late - a.late || a.l.idx - b.l.idx);
+  return out;
+}
+
+/* ---------- render helpers ---------- */
+function numBox(l) { return '<div class="num' + (l.book === 4 ? ' b4' : '') + '"><small>' + (l.book === 3 ? '第三册' : '第四册') + '</small><b>' + l.n + '</b></div>'; }
+function titles(l) { return '<div class="t en">' + esc(l.en) + '</div><div class="z">' + esc(l.zh) + '</div>'; }
+const CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function statusMeta(l) {
+  const p = plan(l.id), t = today();
+  if (!p) return '<span class="tag new">未背</span>';
+  if (p.mastered) return '<span class="tag mem">已牢记</span><span>背于 ' + cnY(p.m) + '</span>';
+  const late = diff(p.nextDue, t);
+  let tag = '';
+  if (late > 0) tag = '<span class="tag late">逾期 ' + late + ' 天</span>';
+  else if (late === 0) tag = '<span class="tag today">今天复习</span>';
+  return '<span class="tag done">已背 ' + cnY(p.m) + '</span><span>第' + (p.nextIdx + 1) + '次复习 ' + cnY(p.nextDue) + '</span>' + tag;
+}
+function dotsHtml(l) {
+  const p = plan(l.id); if (!p) return '';
+  let h = '<div class="dots">';
+  for (let i = 0; i < NREV; i++) {
+    let c = '';
+    if (p.r[i]) c = 'f'; else if (i === p.nextIdx) c = 'nx' + (p.nextDue < today() ? ' late' : '');
+    h += '<i class="' + c + '"></i>';
+  }
+  return h + '</div>';
+}
+
+/* ---------- summary ---------- */
+function renderSummary() {
+  const t = today();
+  const mem = Object.keys(state.lessons).length;
+  const mastered = LESSONS.filter(l => { const p = plan(l.id); return p && p.mastered; }).length;
+  const due = dueList(); const late = due.filter(x => x.late > 0).length;
+  const st = streak();
+  const act = activityDates();
+  let wk = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = addDays(t, -i);
+    wk += '<div><div class="d' + (act.has(d) ? ' on' : '') + (i === 0 ? ' today' : '') + '">' + (act.has(d) ? '✓' : '') + '</div><small>' + (i === 0 ? '今天' : '周' + WD[parse(d).getDay()]) + '</small></div>';
+  }
+  document.getElementById('summary').innerHTML =
+    '<div class="srow"><div><div class="big">' + mem + '<small>/ 108</small></div><div class="slabel">已背课文' + (mastered ? ' · 已牢记 ' + mastered + ' 篇' : '') + '</div></div>' +
+    '<div class="chips"><div class="chip' + (due.length ? ' hot' : '') + '"><b>' + due.length + '</b><span>待复习</span></div>' +
+    '<div class="chip' + (late ? ' hot' : '') + '"><b>' + late + '</b><span>已逾期</span></div></div></div>' +
+    '<div class="bar"><span class="bm" style="width:' + (mem / 108 * 100) + '%"></span><span class="bd" style="width:' + (mastered / 108 * 100) + '%"></span></div>' +
+    '<div class="legend"><span><i style="background:var(--yellow)"></i>已背</span><span><i style="background:var(--navy)"></i>已牢记</span><span class="streak">连续打卡 ' + st + ' 天</span></div>' +
+    '<div class="week">' + wk + '</div>';
+  const b = document.getElementById('tabBadge');
+  b.hidden = !due.length; b.textContent = due.length;
+  const d = parse(t);
+  document.getElementById('todayLabel').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 · 星期' + WD[d.getDay()];
+}
+
+/* ---------- today ---------- */
+function renderToday() {
+  const t = today();
+  const due = dueList();
+  let h = '<div class="sec"><h2>今日任务' + (due.length ? '<span class="cnt' + (due.some(x => x.late > 0) ? ' late' : '') + '">' + due.length + '</span>' : '') + '</h2>';
+  if (!due.length) {
+    const mem = Object.keys(state.lessons).length;
+    h += '<div class="card"><div class="empty"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2c00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      '<b>' + (mem ? '今天没有要复习的课文' : '从第一篇开始吧') + '</b><p>' + (mem ? '可以背一篇新课文，或者休息一下。' : '背完一课，在“课文”里点“背完了”，之后会按遗忘曲线提醒你复习。') + '</p>' +
+      '<button class="btn" data-go="lessons">' + (mem ? '去背新课文' : '打开课文列表') + '</button></div></div>';
+  } else {
+    h += '<div class="card">';
+    for (const { l, p, late } of due) {
+      h += '<div class="task" data-id="' + l.id + '">' + numBox(l) +
+        '<div class="info" data-open="' + l.id + '">' + titles(l) + '<div class="meta"><span>第' + (p.nextIdx + 1) + '次复习 · 应在 ' + cnY(p.nextDue) + '</span>' +
+        (late > 0 ? '<span class="tag late">逾期 ' + late + ' 天</span>' : '<span class="tag today">今天</span>') + '</div></div>' +
+        '<button class="act rev" data-rev="' + l.id + '">复习完</button></div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+
+  // upcoming
+  const up = {};
+  for (const l of LESSONS) { const p = plan(l.id); if (p && !p.mastered && p.nextDue > t && p.nextDue <= addDays(t, 7)) (up[p.nextDue] = up[p.nextDue] || []).push(l); }
+  const keys = Object.keys(up).sort();
+  h += '<div class="sec"><h2>未来 7 天</h2><div class="card">';
+  if (!keys.length) h += '<div class="empty" style="padding:18px"><p>未来 7 天没有安排复习。</p></div>';
+  else { h += '<div class="up">'; for (const k of keys) { const dd = diff(t, k); h += '<div class="u"><span>' + cn(k) + ' · ' + (dd === 1 ? '明天' : dd + ' 天后') + '</span><span>' + up[k].map(l => (l.book === 3 ? '三' : '四') + l.n).join('、') + '（' + up[k].length + ' 篇）</span></div>'; } h += '</div>'; }
+  h += '</div></div>';
+
+  // new suggestions
+  const nextNew = LESSONS.filter(l => !rec(l.id)).slice(0, 3);
+  if (nextNew.length) {
+    h += '<div class="sec"><h2>还没背的课文</h2><div class="card">';
+    for (const l of nextNew) h += '<div class="task">' + numBox(l) + '<div class="info" data-open="' + l.id + '">' + titles(l) + '</div><button class="act mem" data-mem="' + l.id + '">背完了</button></div>';
+    h += '</div></div>';
+  }
+  document.getElementById('v-today').innerHTML = h;
+}
+
+/* ---------- lessons ---------- */
+let bookTab = 3, filter = 'all', query = '';
+function renderLessons() {
+  let h = '<div class="toolbar"><div class="seg"><button data-book="3" class="' + (bookTab === 3 ? 'on' : '') + '">第三册 · 60 课</button><button data-book="4" class="' + (bookTab === 4 ? 'on' : '') + '">第四册 · 48 课</button></div>' +
+    '<div class="filters">' + [['all', '全部'], ['new', '未背'], ['doing', '复习中'], ['due', '该复习'], ['done', '已牢记']].map(([k, n]) => '<button data-filter="' + k + '" class="' + (filter === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
+    '<input class="search" id="search" placeholder="搜索课号、英文或中文标题" value="' + esc(query) + '"></div>';
+  const t = today(), q = query.trim().toLowerCase();
+  const list = LESSONS.filter(l => l.book === bookTab).filter(l => {
+    const p = plan(l.id);
+    if (filter === 'new' && p) return false;
+    if (filter === 'doing' && (!p || p.mastered)) return false;
+    if (filter === 'done' && !(p && p.mastered)) return false;
+    if (filter === 'due' && !(p && !p.mastered && p.nextDue <= t)) return false;
+    if (q && !(String(l.n) === q || l.en.toLowerCase().includes(q) || l.zh.includes(q))) return false;
+    return true;
+  });
+  const all = LESSONS.filter(l => l.book === bookTab), mem = all.filter(l => rec(l.id)).length;
+  h += '<div class="grp"><b>' + (bookTab === 3 ? '第三册' : '第四册') + '</b><span>已背 ' + mem + ' / ' + all.length + '</span></div>';
+  if (!list.length) h += '<div class="card"><div class="empty"><p>这里没有符合条件的课文。</p></div></div>';
+  else {
+    h += '<div class="card">';
+    for (const l of list) {
+      const p = plan(l.id);
+      let btn;
+      if (!p) btn = '<button class="act mem" data-mem="' + l.id + '">背完了</button>';
+      else if (p.mastered) btn = '<button class="act fin" data-open="' + l.id + '">' + CHECK + '</button>';
+      else if (p.nextDue <= t) btn = '<button class="act rev" data-rev="' + l.id + '">复习完</button>';
+      else btn = '<button class="act ok" data-open="' + l.id + '">复习<br>' + (parse(p.nextDue).getMonth() + 1) + '/' + parse(p.nextDue).getDate() + '</button>';
+      if (btn.includes('<br>')) btn = btn.replace('复习<br>', '<span style="font-size:12px;line-height:1.15;text-align:center">下次复习<br>');
+      h += '<div class="lesson">' + numBox(l) + '<div class="info" data-open="' + l.id + '">' + titles(l) + '<div class="meta">' + statusMeta(l) + '</div>' + dotsHtml(l) + '</div>' + btn + '</div>';
+    }
+    h += '</div>';
+  }
+  const el = document.getElementById('v-lessons');
+  const hadFocus = document.activeElement && document.activeElement.id === 'search';
+  el.innerHTML = h;
+  if (hadFocus) { const s = document.getElementById('search'); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+}
+
+/* ---------- track ---------- */
+let calY, calM, selDay = null;
+function renderTrack() {
+  const t = today();
+  if (calY == null) { const d = parse(t); calY = d.getFullYear(); calM = d.getMonth(); }
+  const ev = eventsByDate();
+  let h = '<div class="sec"><h2>背诵日历</h2><div class="card cal"><div class="hd"><button data-cal="-1">‹</button><b>' + calY + '年' + (calM + 1) + '月</b><button data-cal="1">›</button></div><div class="grid">';
+  ['一', '二', '三', '四', '五', '六', '日'].forEach(w => h += '<div class="wd">' + w + '</div>');
+  const first = new Date(calY, calM, 1), off = (first.getDay() + 6) % 7, days = new Date(calY, calM + 1, 0).getDate();
+  for (let i = 0; i < off; i++) h += '<div></div>';
+  for (let d = 1; d <= days; d++) {
+    const s = calY + '-' + pad(calM + 1) + '-' + pad(d), e = ev[s] || [];
+    h += '<div class="day' + (e.length ? ' has' : '') + (e.length >= 3 ? ' many' : '') + (s === t ? ' td' : '') + (s === selDay ? ' sel' : '') + '" data-day="' + s + '">' + d + (e.length ? '<span class="n">' + e.length + ' 次</span>' : '') + '</div>';
+  }
+  h += '</div>';
+  if (selDay) {
+    const e = ev[selDay] || [];
+    h += '<div class="daydetail"><b style="color:var(--navy)">' + cnY(selDay) + '</b>' + (e.length ? e.map(x => { const l = byId[x.id]; return '<div class="e"><b>' + (x.k < 0 ? '<span class="tag late" style="background:var(--red)">背诵</span>' : '<span class="tag mem">复习' + (x.k + 1) + '</span>') + '</b><span>' + (l.book === 3 ? '第三册' : '第四册') + ' 第' + l.n + '课 ' + esc(l.zh) + '</span></div>'; }).join('') : '<div class="e" style="color:var(--muted)">这一天没有记录。</div>') + '</div>';
+  } else h += '<div class="daydetail" style="color:var(--muted)">点某一天，看那天背了、复习了哪些课文。</div>';
+  h += '</div></div>';
+
+  const ids = LESSONS.filter(l => rec(l.id));
+  h += '<div class="sec"><h2>每课轨迹' + (ids.length ? '<span class="cnt">' + ids.length + '</span>' : '') + '</h2>';
+  if (!ids.length) h += '<div class="card"><div class="empty"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2c00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><b>还没有背诵记录</b><p>背完第一课后，这里会显示每一课的背诵和复习日期。</p></div></div>';
+  else {
+    h += '<div class="card">';
+    for (const l of ids) {
+      const p = plan(l.id);
+      let tl = '<span class="m">背诵 ' + cnY(p.m) + '</span>';
+      for (let i = 0; i < NREV; i++) {
+        if (p.r[i]) tl += '<span>复习' + (i + 1) + ' ' + cnY(p.r[i]) + '</span>';
+        else tl += '<span class="p">复习' + (i + 1) + ' 计划 ' + cnY(p.due[i]) + '</span>';
+      }
+      h += '<div class="hist" data-open="' + l.id + '"><div class="top">' + numBox(l) + '<div class="info">' + titles(l) + '<div class="meta">' + statusMeta(l) + '</div></div></div><div class="tl">' + tl + '</div></div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  document.getElementById('v-track').innerHTML = h;
+}
+
+/* ---------- settings ---------- */
+function renderSet() {
+  const last = state.log.length ? new Date(state.log[state.log.length - 1].t) : null;
+  let h = '<div class="sec"><h2>备份</h2><div class="card set"><h3>导出 / 导入</h3><p>记录只存在这个浏览器里' + (last ? '，最近一次操作：' + fmt(last) + ' ' + pad(last.getHours()) + ':' + pad(last.getMinutes()) : '') + '。建议每周导出一次备份。</p>' +
+    '<div class="row"><button class="btn" id="btnExport">导出备份</button><button class="btn ghost" id="btnImport">导入备份</button><button class="btn ghost" id="btnCopy">复制备份文字</button></div>' +
+    '<div id="exportBox" style="margin-top:12px" hidden><p style="font-size:13px">如果手机不能直接下载文件，可以长按下面的文字全选复制，存到备忘录里。导入时也可以把文字粘贴到下面再点“从文字导入”。</p><textarea id="backupText" style="width:100%;height:120px;border:1.5px solid var(--line);border-radius:12px;padding:8px;font-size:12px;background:var(--cream2)"></textarea><button class="btn ghost" id="btnPasteImport" style="margin-top:8px">从文字导入</button></div>' +
+    '</div></div>';
+  h += '<div class="sec"><h2>使用说明</h2><div class="card help"><h3>复习安排（艾宾浩斯遗忘曲线）</h3><p style="margin:0 0 6px">背完一课点“背完了”，之后按下面的间隔复习，单位是天后：</p><div class="sched">' + IV.map((v, i) => '<span>第' + (i + 1) + '次 +' + v + '</span>').join('') + '</div>' +
+    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>如果某次复习晚了，后面几次从实际复习那天重新往后排，间隔不变。例如第 1 次复习晚了 2 天，第 2 次就排在实际复习后 1 天。</li><li>6 次复习都完成后，显示“已牢记”。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
+    '<div class="note">清除浏览器数据、换浏览器或换手机，记录都会丢失。请不定期点“导出备份”保存一份。</div>' +
+    '<p style="margin-top:12px">这是离线工具，不会主动推送提醒。每天打开看一眼“今日任务”就行。</p></div></div>';
+  h += '<div class="sec"><h2>其他</h2><div class="card set"><div class="row"><button class="btn ghost" id="btnUndo">撤销上一步</button><button class="btn ghost" id="btnClear" style="color:var(--red)">清空全部记录</button></div></div></div>';
+  h += '<p style="text-align:center;color:var(--muted);font-size:12px;margin:22px 0 0">新概念英语 第三册 · 第四册 · 共 108 课</p>';
+  document.getElementById('v-set').innerHTML = h;
+}
+
+/* ---------- sheet ---------- */
+let sheetId = null;
+function openSheet(id) {
+  sheetId = id;
+  const l = byId[id], p = plan(id), t = today();
+  let h = '<div class="top">' + numBox(l) + '<div><h3 class="en">' + esc(l.en) + '</h3><div class="zh">' + esc(l.zh) + '</div></div></div><div class="steps">';
+  if (!p) {
+    h += '<div class="step"><div class="k">背</div><div class="m"><b>还没背</b><span>背完后点下面的按钮</span></div></div></div><div class="foot"><button class="btn red" data-mem="' + id + '">背完了</button></div>';
+  } else {
+    h += '<div class="step done"><div class="k">背</div><div class="m"><b>背诵日期</b><span>' + cnY(p.m) + ' 周' + WD[parse(p.m).getDay()] + '</span></div><input type="date" value="' + p.m + '" data-edit="-1"></div>';
+    let lastDone = NREV - 1; while (lastDone >= 0 && !p.r[lastDone]) lastDone--;
+    for (let i = 0; i < NREV; i++) {
+      if (p.r[i]) {
+        h += '<div class="step done"><div class="k">' + CHECK.replace('width="18" height="18"', 'width="16" height="16"') + '</div><div class="m"><b>第' + (i + 1) + '次复习</b><span>完成于 ' + cnY(p.r[i]) + (i === lastDone ? ' · <a href="#" data-unrev="' + i + '" style="color:var(--red)">取消</a>' : '') + '</span></div><input type="date" value="' + p.r[i] + '" data-edit="' + i + '"></div>';
+      } else {
+        const isNext = i === p.nextIdx, late = isNext && p.due[i] < t;
+        h += '<div class="step' + (isNext ? ' next' : '') + (late ? ' late' : '') + '"><div class="k">' + (i + 1) + '</div><div class="m"><b>第' + (i + 1) + '次复习</b><span>计划 ' + cnY(p.due[i]) + (late ? ' · 逾期 ' + diff(p.due[i], t) + ' 天' : (isNext && p.due[i] === t ? ' · 今天' : '')) + '</span></div>' +
+          (isNext ? '<button class="mini" data-rev="' + id + '">复习完</button>' : '') + '</div>';
+      }
+    }
+    h += '</div><div class="foot"><button class="btn ghost" data-reset="' + id + '">恢复为未背</button><button class="btn" id="sheetClose">关闭</button></div>';
+  }
+  document.getElementById('sheetBody').innerHTML = h;
+  document.getElementById('sheet').classList.add('on');
+  document.getElementById('mask').classList.add('on');
+}
+function closeSheet() { sheetId = null; document.getElementById('sheet').classList.remove('on'); document.getElementById('mask').classList.remove('on'); }
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg, canUndo = true) {
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastUndo').style.display = canUndo && undoStack.length ? '' : 'none';
+  document.getElementById('toast').classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 4500);
+}
+function hideToast() { document.getElementById('toast').classList.remove('on'); }
+
+/* ---------- tabs ---------- */
+let tab = 'today';
+function showTab(t) {
+  tab = t;
+  document.body.classList.toggle('compact', t !== 'today');
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  window.scrollTo(0, 0);
+}
+function render() { renderSummary(); renderToday(); renderLessons(); renderTrack(); renderSet(); bindSet(); }
+
+/* ---------- backup ---------- */
+function backupObj() { return { app: 'nce34-recite', v: 1, exported: new Date().toISOString(), lessons: state.lessons, log: state.log }; }
+function exportBackup() {
+  const txt = JSON.stringify(backupObj(), null, 1);
+  const name = '新概念背诵备份_' + today() + '.json';
+  try {
+    const blob = new Blob([txt], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  } catch (e) {}
+  const box = document.getElementById('exportBox'); box.hidden = false;
+  document.getElementById('backupText').value = txt;
+  toast('已导出备份，如未下载请复制下面的文字', false);
+}
+function importText(txt) {
+  let o;
+  try { o = JSON.parse(txt); } catch (e) { toast('导入失败：内容不是有效的备份', false); return; }
+  if (!o || typeof o !== 'object' || !o.lessons) { toast('导入失败：内容不是有效的备份', false); return; }
+  const st = sanitize(o);
+  const n = Object.keys(st.lessons).length;
+  if (!confirm('备份里有 ' + n + ' 课的记录。导入会替换当前的全部记录，继续吗？')) return;
+  snapshot('已导入备份');
+  state = st; save(); render();
+  toast('已导入 ' + n + ' 课的记录');
+}
+function bindSet() {
+  const g = id => document.getElementById(id);
+  g('btnExport').onclick = exportBackup;
+  g('btnImport').onclick = () => g('importFile').click();
+  g('btnCopy').onclick = async () => {
+    const txt = JSON.stringify(backupObj());
+    g('exportBox').hidden = false; const ta = g('backupText'); ta.value = txt;
+    try { await navigator.clipboard.writeText(txt); toast('备份文字已复制', false); } catch (e) { ta.focus(); ta.select(); toast('请长按下方文字复制', false); }
+  };
+  g('btnPasteImport').onclick = () => importText(g('backupText').value);
+  g('btnUndo').onclick = undo;
+  g('btnClear').onclick = () => {
+    if (!confirm('清空全部背诵记录？建议先导出备份。清空后可以用撤销找回。')) return;
+    snapshot('已清空'); state = emptyState(); save(); render(); toast('已清空全部记录');
+  };
+}
+document.getElementById('importFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { importText(String(r.result)); e.target.value = ''; }; r.readAsText(f);
+});
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('button,[data-open],[data-day],[data-unrev]');
+  if (!el) return;
+  if (el.dataset.tab) return showTab(el.dataset.tab);
+  if (el.dataset.go) return showTab(el.dataset.go);
+  if (el.dataset.book) { bookTab = +el.dataset.book; renderLessons(); return; }
+  if (el.dataset.filter) { filter = el.dataset.filter; renderLessons(); return; }
+  if (el.dataset.mem) { const id = el.dataset.mem; closeSheet(); markMemorized(id); el.classList.add('pop'); return; }
+  if (el.dataset.rev) {
+    const id = el.dataset.rev, row = el.closest('.task');
+    if (row) { row.classList.add('leaving'); setTimeout(() => { if (sheetId) closeSheet(); markReview(id); }, 260); }
+    else { markReview(id); if (sheetId) openSheet(id); }
+    return;
+  }
+  if (el.dataset.unrev != null) { e.preventDefault(); clearReview(sheetId, +el.dataset.unrev); return; }
+  if (el.dataset.reset) { resetLesson(el.dataset.reset); return; }
+  if (el.id === 'sheetClose') return closeSheet();
+  if (el.dataset.cal) { calM += +el.dataset.cal; if (calM < 0) { calM = 11; calY--; } if (calM > 11) { calM = 0; calY++; } renderTrack(); return; }
+  if (el.dataset.day) { selDay = selDay === el.dataset.day ? null : el.dataset.day; renderTrack(); return; }
+  if (el.dataset.open) return openSheet(el.dataset.open);
+});
+document.addEventListener('input', e => { if (e.target.id === 'search') { query = e.target.value; renderLessons(); } });
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.edit != null && sheetId) setDate(sheetId, +e.target.dataset.edit, e.target.value); });
+document.getElementById('mask').onclick = closeSheet;
+document.getElementById('toastUndo').onclick = undo;
+
+// 跨过午夜或回到页面时刷新“今天”
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+
+render(); showTab('today');
+
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }
+</script>
+</body>
+</html>
