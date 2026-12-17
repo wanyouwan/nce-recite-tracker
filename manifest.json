@@ -1,6 +1,6 @@
 {
- "name": "背诵打卡",
- "short_name": "背诵打卡",
+ "name": "记忆轨迹",
+ "short_name": "记忆轨迹",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

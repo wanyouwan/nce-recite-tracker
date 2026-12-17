@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="背诵打卡">
-<title>背诵打卡</title>
+<meta name="apple-mobile-web-app-title" content="记忆轨迹">
+<title>记忆轨迹</title>
 <style>
 :root{
   --red:#e2402a; --red-d:#c2321e; --yellow:#f2c230; --navy:#15356b; --navy-d:#0e254d;
@@ -278,6 +278,110 @@ main{padding:0 16px}
 .view{display:none}
 .view.on{display:block;animation:fade .22s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+
+/* ===== v9 ===== */
+:root{ --b3:#d7e8f6; --b3i:#1f4e79; --b4:#fadfd2; --b4i:#8e3f22; --soft:#dfe5ee; --softi:#2c4468; --greenbg:#dff0e5; --lao:#3f7f86; }
+.hero h1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hero h1 .sub{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.04em;color:rgba(246,240,227,.88)}
+body.compact .hero h1{font-size:30px}
+/* soft blocks instead of navy */
+.big{color:var(--softi)} .chip b{color:var(--softi)}
+.bar .bd{background:#8fb0d6}
+.week .d.on{background:#c9d8ec;color:#1f3d66}
+.sec h2{color:var(--softi)}
+.sec h2 .cnt{background:var(--soft);color:var(--softi)}
+.btn{background:var(--soft);color:var(--softi)}
+.tag.mem{background:var(--soft);color:var(--softi)}
+.num{width:40px;height:40px;border-radius:11px;background:var(--b3);color:var(--b3i)}
+.num.b4{background:var(--b4);color:var(--b4i)}
+.num small{opacity:.85}
+.act.rev{background:var(--soft);color:var(--softi);box-shadow:none;border:1.5px solid #c9d3e2}
+.dots i.f{background:#6f8db5}
+.filters button.on{background:var(--softi);border-color:var(--softi)}
+.cal .day.has{background:#dfe6f3;color:#1f3d66}
+.cal .day.many{background:#b9cbe6;color:#17304f}
+.step.done .k{background:#a9c3e3;color:#17304f}
+.step .mini{background:var(--soft);color:var(--softi)}
+/* compact task rows */
+.task{gap:10px;padding:7px 10px 7px 10px}
+.info .t{font-size:15px;line-height:1.25}
+.meta{font-size:12px;margin-top:2px}
+.act{min-width:64px;height:34px;border-radius:10px;font-size:13.5px;padding:0 10px}
+.act.mem{box-shadow:none}
+.sec{margin-top:18px}
+/* marks: bone / 牢 */
+.mk{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:5px;font-size:10px;font-weight:900;line-height:1;padding:2px 3px;vertical-align:middle}
+.mk svg{display:block;width:15px;height:9px}
+.mk.bone{background:var(--red);color:#fff}
+.mk.lao{background:var(--lao);color:#fff;padding:2px 4px 3px}
+.mks{display:inline-flex;gap:3px;align-items:center;flex:none}
+.tile.s-late .mk.bone,.tile.s-late .mk.lao{background:#fff;color:var(--red)}
+.glegend .mk{margin-right:4px}
+.filters button .mk{margin-right:4px;padding:1px 3px}
+.filters button.hf.on{background:var(--red);border-color:var(--red)}
+/* tiles: book tones */
+.tile.b4.s-new{border-color:#ecd2c4}
+.tile.s-mem{color:#173a5c}
+.tile.b3.s-mem{background:var(--b3)}
+.tile.b4.s-mem{background:var(--b4);color:#6e2f18}
+.tile.s-mem .st{background:rgba(255,255,255,.6);color:inherit}
+.tile.s-done{border:1.5px solid #8fbf9f;color:#1f5a38}
+.tile.b3.s-done{background:#e3f1e8}
+.tile.b4.s-done{background:#e9f2e4}
+.tile.s-done .st{background:#bfe0cb;color:#1f5a38}
+.tile .rv i.f{opacity:1}
+/* upcoming 3 days */
+.up3{padding:0 14px}
+.up3 .d{padding:8px 0 9px;border-top:1px solid var(--line)}
+.up3 .d:first-child{border-top:0}
+.up3 .l1{font-size:13.5px;color:#4d463c;line-height:1.35}
+.up3 .l1 b{color:var(--softi)}
+.up3 .l1 .rel{color:var(--muted);font-size:12px;margin-left:4px}
+.up3 .l2{font-size:14px;font-weight:800;color:var(--ink);line-height:1.4;margin-top:1px;overflow-wrap:anywhere}
+.up3 .l2 .none{font-weight:600;color:var(--muted)}
+.up3 .l2 em{font-style:normal;font-weight:700;font-size:11.5px;border-radius:5px;padding:0 4px;margin-right:1px}
+.up3 .l2 em.c3{background:var(--b3);color:var(--b3i)}
+.up3 .l2 em.c4{background:var(--b4);color:var(--b4i)}
+/* random pool rows done */
+.task.rdone .info{opacity:.6}
+.task.rdone .t{text-decoration:line-through}
+.poolnote{font-size:12.5px;color:var(--muted);margin:-4px 2px 8px}
+/* track */
+.tl span.r{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.tl span.x{background:#eef3f7;border-color:#d3dde6;color:#4a6070}
+.hist{padding:9px 12px}
+.hist .top .info .t{font-size:15px}
+.daydetail .e .en{font-family:var(--serif);font-weight:600}
+/* sheet compact */
+.sheet{padding:8px 14px calc(16px + env(safe-area-inset-bottom))}
+.sheet .top{gap:10px}
+.sheet h3{font-size:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sheet h3 .cum{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--softi);background:var(--soft);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.sheet .num{width:38px;height:38px}
+.steps{margin:10px 0 4px}
+.step{gap:10px;padding:6px 0}
+.step .k{width:28px;height:28px;font-size:12px}
+.step .m b{font-size:14px;display:inline}
+.step .m span{font-size:12.5px;margin-left:6px}
+.step input[type=date]{height:32px;font-size:13px;max-width:136px;padding:0 6px}
+.step .mini{height:30px;padding:0 10px;font-size:13px}
+.sheet .foot{margin-top:10px}
+.sheet .foot .btn{height:38px;font-size:14px;border-radius:12px}
+.hrow{margin-top:8px;padding:7px 10px;border-radius:12px;gap:10px}
+.hrow .hi{width:30px;height:30px;border-radius:9px}
+.hrow .hm b{font-size:14.5px}
+.hrow .hm span{font-size:12px}
+.hrow.lao.on{background:#e0eff0;border-color:#b5d6d8}
+.hrow.lao.on .hi{background:var(--lao);color:#fff}
+.hrow.lao .sw.on{background:var(--lao)}
+.poolhist{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.poolhist b{color:var(--green)}
+/* backup dialog */
+.bkmask{position:fixed;inset:0;background:rgba(14,25,48,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.bkmask.on{opacity:1;pointer-events:auto}
+.bkdlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(92vw,520px);z-index:51;background:var(--paper);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.bkdlg.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.bkdlg h3{margin:0 0 6px;font-size:16px;color:var(--softi)}
 </style>
 </head>
 <body>
@@ -286,7 +390,7 @@ main{padding:0 16px}
     <div class="nce">NCE</div>
     <div class="circle"><span class="c34">3·4</span></div>
     <div class="eyebrow">NEW CONCEPT ENGLISH</div>
-    <h1>背诵打卡</h1>
+    <h1>记忆轨迹<span class="sub">依据艾宾浩斯遗忘曲线</span></h1>
     <div class="date" id="todayLabel"></div>
   </header>
   <section class="summary" id="summary"></section>
@@ -308,6 +412,8 @@ main{padding:0 16px}
 
 <div class="mask" id="mask"></div>
 <div class="sheet" id="sheet"><div class="grip"></div><div class="sh" id="sheetBody"></div></div>
+<div class="bkmask" id="bkMask"></div>
+<div class="bkdlg" id="bkDlg" role="dialog" aria-modal="true"><h3>备份文字</h3><p style="font-size:13px;margin:0 0 8px;color:#4d463c">长按下面的文字可全选复制，存到备忘录里。导入时也可以把文字粘贴到下面再点“从文字导入”。点空白处关闭。</p><textarea id="backupText" style="width:100%;height:150px;border:1.5px solid var(--line);border-radius:12px;padding:8px;font-size:12px;background:var(--cream2)"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="btnPasteImport">从文字导入</button><button class="btn" id="bkClose">关闭</button></div></div>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastUndo">撤销</button></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
@@ -317,8 +423,9 @@ const KEY = 'nce34_recite_v1';
 const IV = [1, 2, 4, 7, 15, 30];          // 从背诵日算的天数
 const GAPS = IV.map((v, i) => i === 0 ? v : v - IV[i - 1]); // 1,1,2,3,8,15
 const NREV = IV.length;
+const WC = [273, 260, 254, 250, 248, 249, 261, 252, 245, 249, 278, 258, 253, 251, 267, 252, 248, 252, 252, 248, 339, 357, 357, 357, 366, 340, 347, 362, 356, 365, 343, 360, 359, 359, 360, 373, 362, 336, 359, 362, 526, 517, 517, 510, 388, 539, 480, 541, 516, 530, 456, 515, 462, 519, 512, 491, 536, 518, 508, 586, 224, 282, 271, 283, 306, 239, 276, 266, 265, 284, 277, 263, 280, 254, 259, 245, 318, 369, 362, 354, 312, 309, 333, 318, 431, 425, 419, 413, 349, 415, 356, 405, 410, 396, 336, 405, 522, 360, 427, 332, 563, 666, 610, 644, 569, 617, 659, 382]; // 每课英文词数，用于随机抽背长短搭配
 const byId = {};
-LESSONS.forEach((l, i) => { l.id = l[0] + '-' + l[1]; l.book = l[0]; l.n = l[1]; l.en = l[2]; l.zh = l[3]; l.idx = i; byId[l.id] = l; });
+LESSONS.forEach((l, i) => { l.id = l[0] + '-' + l[1]; l.book = l[0]; l.n = l[1]; l.en = l[2]; l.zh = l[3]; l.idx = i; l.wc = WC[i]; byId[l.id] = l; });
 
 /* ---------- dates (local) ---------- */
 let FAKE_TODAY = null;
@@ -335,7 +442,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const validDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && fmt(parse(s)) === s;
 
 /* ---------- state ---------- */
-function emptyState() { return { v: 1, lessons: {}, hard: {}, log: [] }; }
+function emptyState() { return { v: 1, lessons: {}, hard: {}, log: [], firm: {}, pool: {} }; }
 let state = load();
 let undoStack = [];
 function sanitize(o) {
@@ -351,6 +458,13 @@ function sanitize(o) {
   }
   if (o.hard && typeof o.hard === 'object' && !Array.isArray(o.hard)) for (const id in o.hard) if (byId[id] && o.hard[id]) st.hard[id] = 1;
   if (Array.isArray(o.log)) st.log = o.log.filter(e => e && typeof e.t === 'number').slice(-500);
+  // v9 新增字段（可选，旧数据/旧备份没有时默认为空）
+  if (o.firm && typeof o.firm === 'object' && !Array.isArray(o.firm)) for (const id in o.firm) if (byId[id] && o.firm[id]) st.firm[id] = 1;
+  if (o.pool && typeof o.pool === 'object' && !Array.isArray(o.pool)) for (const id in o.pool) {
+    if (!byId[id] || !Array.isArray(o.pool[id])) continue;
+    const ds = [...new Set(o.pool[id].filter(validDate))].sort();
+    if (ds.length) st.pool[id] = ds;
+  }
   return st;
 }
 function load() { try { const s = localStorage.getItem(KEY); return s ? sanitize(JSON.parse(s)) : emptyState(); } catch (e) { return emptyState(); } }
@@ -389,7 +503,7 @@ function markReview(id) {
   logEvent('rev', id, { k: p.nextIdx }); save();
   const np = plan(id);
   render();
-  toast(np.mastered ? '第' + byId[id].n + '课 6 次复习全部完成，已牢记' : '第' + byId[id].n + '课 第' + (p.nextIdx + 1) + '次复习完成，下次 ' + cn(np.nextDue));
+  toast(np.mastered ? '第' + byId[id].n + '课 ' + NREV + ' 次复习全部完成，进入随机抽背' : '第' + byId[id].n + '课 第' + (p.nextIdx + 1) + '次复习完成，下次 ' + cn(np.nextDue));
 }
 function undo() {
   if (!undoStack.length) { toast('没有可撤销的操作', false); return; }
@@ -411,19 +525,50 @@ function clearReview(id, k) { // 取消第 k 次复习（及其之后的）
   toast('已取消第' + (k + 1) + '次复习');
 }
 const isHard = id => !!(state.hard && state.hard[id]);
+const isFirm = id => !!(state.firm && state.firm[id]);
+function toggleFirm(id) {
+  if (!byId[id]) return;
+  snapshot('已修改牢记标记');
+  if (!state.firm) state.firm = {};
+  if (state.firm[id]) delete state.firm[id]; else state.firm[id] = 1;
+  logEvent('firm', id); save(); render(); if (sheetId) openSheet(id);
+  toast('第' + byId[id].n + '课 ' + (isFirm(id) ? '已标为牢记' : '已取消牢记'));
+}
+function poolDates(id) { return (state.pool && state.pool[id]) || []; }
+function poolDoneOn(id, d) { return poolDates(id).includes(d); }
+// 进入随机抽背池的日期：第 NREV 次复习完成那天（若之后被取消则不在池中）
+function gradDate(id) { const p = plan(id); return p && p.mastered ? p.r[NREV - 1] : null; }
+function cumCount(id) { const r = rec(id); return r ? 1 + r.r.filter(Boolean).length + poolDates(id).length : 0; }
+function markPool(id) {
+  const g = gradDate(id); if (!g) return;
+  const d = today(); if (d < g || poolDoneOn(id, d)) return;
+  snapshot('已记下随机抽背');
+  if (!state.pool) state.pool = {};
+  state.pool[id] = [...poolDates(id), d].sort();
+  logEvent('pool', id); save(); render();
+  toast((byId[id].book === 3 ? '三' : '四') + byId[id].n + ' 随机抽背完成，累计 ' + cumCount(id) + ' 次');
+}
+function unmarkPool(id, d) {
+  if (!poolDoneOn(id, d)) return;
+  snapshot('已取消随机抽背');
+  state.pool[id] = poolDates(id).filter(x => x !== d);
+  if (!state.pool[id].length) delete state.pool[id];
+  save(); render(); if (sheetId) openSheet(id);
+  toast('已取消这次随机抽背');
+}
 function toggleHard(id) {
   if (!byId[id]) return;
-  snapshot('已修改难点');
+  snapshot('已修改硬骨头');
   if (!state.hard) state.hard = {};
   if (state.hard[id]) delete state.hard[id]; else state.hard[id] = 1;
   logEvent('hard', id); save(); render(); if (sheetId) openSheet(id);
-  toast('第' + byId[id].n + '课 ' + (isHard(id) ? '已标为难点' : '已取消难点'));
+  toast('第' + byId[id].n + '课 ' + (isHard(id) ? '已标为硬骨头' : '已取消硬骨头'));
 }
 function resetLesson(id) {
   if (!rec(id)) return;
   if (!confirm('把第' + byId[id].n + '课恢复为“未背”？这一课的记录会清掉，可以用撤销找回。')) return;
   snapshot('已恢复为未背');
-  delete state.lessons[id]; logEvent('reset', id); save(); render(); closeSheet();
+  delete state.lessons[id]; if (state.pool) delete state.pool[id]; logEvent('reset', id); save(); render(); closeSheet();
   toast('第' + byId[id].n + '课 已恢复为未背');
 }
 
@@ -431,6 +576,7 @@ function resetLesson(id) {
 function activityDates() {
   const s = new Set();
   for (const id in state.lessons) { const r = state.lessons[id]; s.add(r.m); r.r.forEach(x => x && s.add(x)); }
+  for (const id in (state.pool || {})) if (state.lessons[id]) poolDates(id).forEach(x => s.add(x));
   return s;
 }
 function streak() {
@@ -438,6 +584,7 @@ function streak() {
   while (s.has(d)) { n++; d = addDays(d, -1); }
   return n;
 }
+function p_ok(id) { return !!gradDate(id); }
 function eventsByDate() {
   const m = {};
   const add = (d, e) => { (m[d] = m[d] || []).push(e); };
@@ -445,6 +592,7 @@ function eventsByDate() {
     const r = state.lessons[id];
     add(r.m, { id, k: -1 });
     r.r.forEach((x, i) => { if (x) add(x, { id, k: i }); });
+    if (p_ok(id)) poolDates(id).forEach(x => add(x, { id, k: 'p' }));
   }
   return m;
 }
@@ -459,14 +607,19 @@ function dueList() {
 }
 
 /* ---------- render helpers ---------- */
+const BONE = '<svg viewBox="0 0 30 18" width="15" height="9" aria-hidden="true"><circle cx="5" cy="4.6" r="4.1" fill="currentColor"/><circle cx="5" cy="13.4" r="4.1" fill="currentColor"/><circle cx="25" cy="4.6" r="4.1" fill="currentColor"/><circle cx="25" cy="13.4" r="4.1" fill="currentColor"/><rect x="4" y="5.6" width="22" height="6.8" rx="3" fill="currentColor"/></svg>';
+const boneMk = () => '<span class="mk bone" title="硬骨头">' + BONE + '</span>';
+const laoMk = () => '<span class="mk lao" title="牢记">牢</span>';
+function marks(id) { return (isHard(id) || isFirm(id)) ? '<span class="mks">' + (isHard(id) ? boneMk() : '') + (isFirm(id) ? laoMk() : '') + '</span>' : ''; }
+const code = l => (l.book === 3 ? '三' : '四') + l.n;
 function numBox(l) { return '<div class="num' + (l.book === 4 ? ' b4' : '') + '"><small>' + (l.book === 3 ? '第三册' : '第四册') + '</small><b>' + l.n + '</b></div>'; }
-function titles(l) { return '<div class="t en">' + esc(l.en) + '</div><div class="z">' + esc(l.zh) + '</div>'; }
+function titles(l) { return '<div class="t en">' + esc(l.en) + '</div>'; }
 const CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 function statusMeta(l) {
   const p = plan(l.id), t = today();
   if (!p) return '<span class="tag new">未背</span>';
-  if (p.mastered) return '<span class="tag mem">已牢记</span><span>背于 ' + cnY(p.m) + '</span>';
+  if (p.mastered) return '<span class="tag mem">抽背池</span><span>背于 ' + cnY(p.m) + (poolDates(l.id).length ? ' · 抽背 ' + poolDates(l.id).length + ' 次' : '') + '</span>';
   const late = diff(p.nextDue, t);
   let tag = '';
   if (late > 0) tag = '<span class="tag late">逾期 ' + late + ' 天</span>';
@@ -498,16 +651,51 @@ function renderSummary() {
     wk += '<div><div class="d' + (act.has(d) ? ' on' : '') + (i === 0 ? ' today' : '') + '">' + (act.has(d) ? '✓' : '') + '</div><small>' + (i === 0 ? '今天' : '周' + WD[parse(d).getDay()]) + '</small></div>';
   }
   document.getElementById('summary').innerHTML =
-    '<div class="srow"><div><div class="big">' + mem + '<small>/ 108</small></div><div class="slabel">已背课文' + (mastered ? ' · 已牢记 ' + mastered + ' 篇' : '') + '</div></div>' +
+    '<div class="srow"><div><div class="big">' + mem + '<small>/ 108</small></div><div class="slabel">已背课文' + (mastered ? ' · 进入抽背池 ' + mastered + ' 篇' : '') + '</div></div>' +
     '<div class="chips"><div class="chip' + (due.length ? ' hot' : '') + '"><b>' + due.length + '</b><span>待复习</span></div>' +
     '<div class="chip' + (late ? ' hot' : '') + '"><b>' + late + '</b><span>已逾期</span></div></div></div>' +
     '<div class="bar"><span class="bm" style="width:' + (mem / 108 * 100) + '%"></span><span class="bd" style="width:' + (mastered / 108 * 100) + '%"></span></div>' +
-    '<div class="legend"><span><i style="background:var(--yellow)"></i>已背</span><span><i style="background:var(--navy)"></i>已牢记</span><span class="streak">连续打卡 ' + st + ' 天</span></div>' +
+    '<div class="legend"><span class="streak" style="margin-left:0">连续打卡 ' + st + ' 天</span></div>' +
     '<div class="week">' + wk + '</div>';
   const b = document.getElementById('tabBadge');
-  b.hidden = !due.length; b.textContent = due.length;
+  const pend = due.length + picksFor(today()).filter(l => !poolDoneOn(l.id, today())).length;
+  b.hidden = !pend; b.textContent = pend;
   const d = parse(t);
   document.getElementById('todayLabel').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 · 星期' + WD[d.getDay()];
+}
+
+/* ---------- random pool picks (seeded by date) ---------- */
+function hash32(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr, seed) { const a = arr.slice(), r = rng(seed); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const dayNo = d => Math.round(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000);
+const byLen = (a, b) => a.wc - b.wc || a.idx - b.idx;
+function poolOn(d) { return LESSONS.filter(l => { const g = gradDate(l.id); return g && g <= d; }); }
+// 某一天的抽背名单：只取决于日期和当天已入池的课文，刷新、重开都不变
+function picksFor(d) {
+  const pool = poolOn(d);
+  if (!pool.length) return [];
+  const size = Math.min(pool.length, 10 + hash32('size|' + d) % 3); // 10～12 篇
+  const dn = dayNo(d), picked = [], has = new Set();
+  const take = l => { if (!has.has(l.id) && picked.length < size) { has.add(l.id); picked.push(l); } };
+  // 硬骨头：按编号顺序轮流排进相邻两天中的一天，保证至少每两天抽到一次（硬骨头多于两天容量时除外）
+  const hard = pool.filter(l => isHard(l.id)).sort((a, b) => a.idx - b.idx);
+  const cnt = [0, 1].map(p => hard.filter((_, i) => i % 2 === p).length);
+  const par = cnt[dn % 2] <= cnt[(dn + 1) % 2] ? dn % 2 : (dn + 1) % 2;
+  hard.forEach((l, i) => { if (i % 2 === par) take(l); });
+  // 其余名额：长短篇幅搭配
+  const srt = pool.slice().sort(byLen), half = Math.ceil(srt.length / 2);
+  const longSet = new Set(srt.slice(half).map(l => l.id)); // 池内较长的一半算长篇
+  const isLong = l => longSet.has(l.id);
+  // 每次补一篇时，选当前已选中较少的那一类（长/短），同类里按日期种子随机
+  const queues = [false, true].map(lg => shuffled(pool.filter(l => !has.has(l.id) && isLong(l) === lg), hash32(d + (lg ? '|L' : '|S'))));
+  while (picked.length < size && (queues[0].length || queues[1].length)) {
+    const c0 = picked.filter(l => !isLong(l)).length, c1 = picked.filter(isLong).length;
+    let k = c0 < c1 ? 0 : c1 < c0 ? 1 : (hash32('start|' + d) % 2);
+    if (!queues[k].length) k = 1 - k;
+    take(queues[k].shift());
+  }
+  return picked.sort((a, b) => a.idx - b.idx);
 }
 
 /* ---------- today ---------- */
@@ -518,13 +706,13 @@ function renderToday() {
   if (!due.length) {
     const mem = Object.keys(state.lessons).length;
     h += '<div class="card"><div class="empty"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2c00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-      '<b>' + (mem ? '今天没有要复习的课文' : '从第一篇开始吧') + '</b><p>' + (mem ? '可以背一篇新课文，或者休息一下。' : '背完一课，在“课文”里点“背完了”，之后会按遗忘曲线提醒你复习。') + '</p>' +
+      '<b>' + (mem ? '今天没有要复习的课文' : '从第一篇开始吧') + '</b><p>' + (mem ? '可以背一篇新课文，或者休息一下。' : '背完一课，在“课文”里点开课文，再点“背完了”，之后会按遗忘曲线提醒你复习。') + '</p>' +
       '<button class="btn" data-go="lessons">' + (mem ? '去背新课文' : '打开课文列表') + '</button></div></div>';
   } else {
     h += '<div class="card">';
     for (const { l, p, late } of due) {
       h += '<div class="task" data-id="' + l.id + '">' + numBox(l) +
-        '<div class="info" data-open="' + l.id + '">' + titles(l) + '<div class="meta"><span>第' + (p.nextIdx + 1) + '次复习 · 应在 ' + cnY(p.nextDue) + '</span>' +
+        '<div class="info" data-open="' + l.id + '"><div class="t en">' + esc(l.en) + (marks(l.id) ? ' ' + marks(l.id) : '') + '</div><div class="meta"><span>第' + (p.nextIdx + 1) + '次复习 · 应在 ' + cnY(p.nextDue) + '</span>' +
         (late > 0 ? '<span class="tag late">逾期 ' + late + ' 天</span>' : '<span class="tag today">今天</span>') + '</div></div>' +
         '<button class="act rev" data-rev="' + l.id + '">复习完</button></div>';
     }
@@ -532,33 +720,42 @@ function renderToday() {
   }
   h += '</div>';
 
-  // upcoming
-  const up = {};
-  for (const l of LESSONS) { const p = plan(l.id); if (p && !p.mastered && p.nextDue > t && p.nextDue <= addDays(t, 7)) (up[p.nextDue] = up[p.nextDue] || []).push(l); }
-  const keys = Object.keys(up).sort();
-  h += '<div class="sec"><h2>未来 7 天</h2><div class="card">';
-  if (!keys.length) h += '<div class="empty" style="padding:18px"><p>未来 7 天没有安排复习。</p></div>';
-  else { h += '<div class="up">'; for (const k of keys) { const dd = diff(t, k); h += '<div class="u"><span>' + cn(k) + ' · ' + (dd === 1 ? '明天' : dd + ' 天后') + '</span><span>' + up[k].map(l => (l.book === 3 ? '三' : '四') + l.n).join('、') + '（' + up[k].length + ' 篇）</span></div>'; } h += '</div>'; }
-  h += '</div></div>';
-
-  // new suggestions
-  const nextNew = LESSONS.filter(l => !rec(l.id)).slice(0, 3);
-  if (nextNew.length) {
-    h += '<div class="sec"><h2>还没背的课文</h2><div class="card">';
-    for (const l of nextNew) h += '<div class="task">' + numBox(l) + '<div class="info" data-open="' + l.id + '">' + titles(l) + '</div><button class="act mem" data-mem="' + l.id + '">背完了</button></div>';
+  // random pool
+  const picks = picksFor(t);
+  const poolN = poolOn(t).length;
+  if (poolN) {
+    const doneN = picks.filter(l => poolDoneOn(l.id, t)).length;
+    h += '<div class="sec"><h2>随机抽背<span class="cnt">' + doneN + '/' + picks.length + '</span></h2><div class="poolnote">抽背池共 ' + poolN + ' 篇（已完成 ' + NREV + ' 次复习），每天随机抽 ' + picks.length + ' 篇，硬骨头至少每两天抽一次。</div><div class="card">';
+    for (const l of picks) {
+      const done = poolDoneOn(l.id, t);
+      h += '<div class="task' + (done ? ' rdone' : '') + '" data-id="' + l.id + '">' + numBox(l) +
+        '<div class="info" data-open="' + l.id + '"><div class="t en">' + esc(l.en) + (marks(l.id) ? ' ' + marks(l.id) : '') + '</div><div class="meta"><span>累计 ' + cumCount(l.id) + ' 次</span><span>' + (l.wc >= 355 ? '长篇' : '短篇') + '</span></div></div>' +
+        (done ? '<button class="act ok" data-unpool="' + l.id + '">' + CHECK + '已背</button>' : '<button class="act rev" data-pool="' + l.id + '">背完</button>') + '</div>';
+    }
     h += '</div></div>';
   }
+
+  // upcoming 3 days
+  h += '<div class="sec"><h2>未来 3 天</h2><div class="card"><div class="up3">';
+  for (let k = 1; k <= 3; k++) {
+    const d = addDays(t, k);
+    const ls = LESSONS.filter(l => { const p = plan(l.id); return p && !p.mastered && p.nextDue === d; });
+    const n3 = ls.filter(l => l.book === 3).length, n4 = ls.length - n3;
+    h += '<div class="d"><div class="l1"><b>' + cn(d) + '</b>，共计' + ls.length + '篇，新三' + n3 + '篇，新四' + n4 + '篇<span class="rel">' + (k === 1 ? '明天' : '') + '</span></div>' +
+      '<div class="l2">' + (ls.length ? ls.map(l => '<em class="c' + l.book + '">' + code(l) + '</em>').join('、') : '<span class="none">没有安排复习</span>') + '</div></div>';
+  }
+  h += '</div></div></div>';
   document.getElementById('v-today').innerHTML = h;
 }
 
 /* ---------- lessons ---------- */
-let bookTab = 3, filter = 'all', query = '';
+let bookTab = 3, filter = 'all';
 function renderLessons() {
   const hardN = LESSONS.filter(l => l.book === bookTab && isHard(l.id)).length;
   let h = '<div class="toolbar"><div class="seg"><button data-book="3" class="' + (bookTab === 3 ? 'on' : '') + '">第三册 · 60 课</button><button data-book="4" class="' + (bookTab === 4 ? 'on' : '') + '">第四册 · 48 课</button></div>' +
-    '<div class="filters">' + [['all', '全部'], ['new', '未背'], ['doing', '复习中'], ['due', '该复习'], ['done', '已牢记'], ['hard', '难点']].map(([k, n]) => '<button data-filter="' + k + '" class="' + (k === 'hard' ? 'hf ' : '') + (filter === k ? 'on' : '') + '">' + n + (k === 'hard' && hardN ? '<span class="n">' + hardN + '</span>' : '') + '</button>').join('') + '</div>' +
-    '<input class="search" id="search" placeholder="搜索课号、英文或中文标题" value="' + esc(query) + '"></div>';
-  const t = today(), q = query.trim().toLowerCase();
+    '<div class="filters">' + [['all', '全部'], ['new', '未背'], ['doing', '复习中'], ['due', '该复习'], ['done', '抽背池'], ['hard', boneMk() + '硬骨头']].map(([k, n]) => '<button data-filter="' + k + '" class="' + (k === 'hard' ? 'hf ' : '') + (filter === k ? 'on' : '') + '">' + n + (k === 'hard' && hardN ? '<span class="n">' + hardN + '</span>' : '') + '</button>').join('') + '</div>' +
+    '</div>';
+  const t = today();
   const list = LESSONS.filter(l => l.book === bookTab).filter(l => {
     const p = plan(l.id);
     if (filter === 'new' && p) return false;
@@ -566,19 +763,18 @@ function renderLessons() {
     if (filter === 'done' && !(p && p.mastered)) return false;
     if (filter === 'due' && !(p && !p.mastered && p.nextDue <= t)) return false;
     if (filter === 'hard' && !isHard(l.id)) return false;
-    if (q && !(String(l.n) === q || l.en.toLowerCase().includes(q) || l.zh.includes(q))) return false;
     return true;
   });
   const all = LESSONS.filter(l => l.book === bookTab), mem = all.filter(l => rec(l.id)).length;
-  h += '<div class="grp"><b>' + (bookTab === 3 ? '第三册' : '第四册') + '</b><span>已背 ' + mem + ' / ' + all.length + (hardN ? ' · 难点 ' + hardN : '') + '</span></div>';
-  if (!list.length) h += '<div class="card"><div class="empty"><p>' + (filter === 'hard' ? '这一册还没有标为难点的课文。点开课文，打开“难点”开关即可。' : '这里没有符合条件的课文。') + '</p></div></div>';
+  h += '<div class="grp"><b>' + (bookTab === 3 ? '第三册' : '第四册') + '</b><span>已背 ' + mem + ' / ' + all.length + (hardN ? ' · 硬骨头 ' + hardN : '') + '</span></div>';
+  if (!list.length) h += '<div class="card"><div class="empty"><p>' + (filter === 'hard' ? '这一册还没有标为硬骨头的课文。点开课文，打开“标为硬骨头”开关即可。' : '这里没有符合条件的课文。') + '</p></div></div>';
   else {
-    h += '<div class="legend glegend"><span><i style="background:#fffdf8;box-shadow:0 0 0 1.5px #d9cdb6 inset"></i>未背</span><span><i style="background:var(--navy)"></i>已背</span><span><i style="background:var(--yellow)"></i>今天复习</span><span><i style="background:var(--red)"></i>逾期</span><span><i style="background:var(--navy);color:var(--yellow);font-size:9px;line-height:9px;text-align:center">★</i>已牢记</span><span><b class="hb">难</b>难点</span></div>';
+    h += '<div class="legend glegend"><span><i style="background:#fffdf8;box-shadow:0 0 0 1.5px #d9cdb6 inset"></i>未背</span><span><i style="background:var(--b3);box-shadow:0 0 0 1.5px #9fc2e0 inset"></i>新三已背</span><span><i style="background:var(--b4);box-shadow:0 0 0 1.5px #e8b39c inset"></i>新四已背</span><span><i style="background:var(--yellow)"></i>今天复习</span><span><i style="background:var(--red)"></i>逾期</span><span><i style="background:#e3f1e8;box-shadow:0 0 0 1.5px #8fbf9f inset"></i>抽背池</span><span>' + boneMk() + '硬骨头</span><span>' + laoMk() + '牢记</span></div>';
     h += '<div class="lgrid">';
     for (const l of list) {
       const p = plan(l.id), hd = isHard(l.id);
       let st = 'new', label = '未背';
-      if (p && p.mastered) { st = 'done'; label = '★ 已牢记'; }
+      if (p && p.mastered) { st = 'done'; label = '抽背池'; }
       else if (p) {
         const late = diff(p.nextDue, t);
         const md = (parse(p.nextDue).getMonth() + 1) + '/' + parse(p.nextDue).getDate();
@@ -588,17 +784,14 @@ function renderLessons() {
       }
       let rv = '';
       rv = '<span class="rv"' + (p ? '' : ' style="visibility:hidden"') + '>'; for (let k = 0; k < NREV; k++) rv += '<i class="' + (p && p.r[k] ? 'f' : '') + '"></i>'; rv += '</span>';
-      h += '<button class="tile s-' + st + (hd ? ' hard' : '') + '" data-open="' + l.id + '" aria-label="第' + l.n + '课 ' + esc(l.en) + '，' + label + (hd ? '，难点' : '') + '">' +
-        '<span class="hd"><span class="no">' + l.n + '</span>' + (hd ? '<span class="hb">难</span>' : '') + '</span>' +
+      h += '<button class="tile b' + l.book + ' s-' + st + (hd ? ' hard' : '') + '" data-open="' + l.id + '" aria-label="第' + l.n + '课 ' + esc(l.en) + '，' + label + (hd ? '，硬骨头' : '') + (isFirm(l.id) ? '，牢记' : '') + '">' +
+        '<span class="hd"><span class="no">' + l.n + '</span>' + marks(l.id) + '</span>' +
         '<span class="ten en">' + esc(l.en) + '</span>' +
         '<span class="ft"><span class="st">' + label + '</span>' + rv + '</span></button>';
     }
     h += '</div>';
   }
-  const el = document.getElementById('v-lessons');
-  const hadFocus = document.activeElement && document.activeElement.id === 'search';
-  el.innerHTML = h;
-  if (hadFocus) { const s = document.getElementById('search'); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+  document.getElementById('v-lessons').innerHTML = h;
 }
 
 /* ---------- track ---------- */
@@ -607,19 +800,19 @@ function renderTrack() {
   const t = today();
   if (calY == null) { const d = parse(t); calY = d.getFullYear(); calM = d.getMonth(); }
   const ev = eventsByDate();
-  let h = '<div class="sec"><h2>背诵日历</h2><div class="card cal"><div class="hd"><button data-cal="-1">‹</button><b>' + calY + '年' + (calM + 1) + '月</b><button data-cal="1">›</button></div><div class="grid">';
+  let h = '<div class="sec"><h2>记忆日历</h2><div class="card cal"><div class="hd"><button data-cal="-1">‹</button><b>' + calY + '年' + (calM + 1) + '月</b><button data-cal="1">›</button></div><div class="grid">';
   ['一', '二', '三', '四', '五', '六', '日'].forEach(w => h += '<div class="wd">' + w + '</div>');
   const first = new Date(calY, calM, 1), off = (first.getDay() + 6) % 7, days = new Date(calY, calM + 1, 0).getDate();
   for (let i = 0; i < off; i++) h += '<div></div>';
   for (let d = 1; d <= days; d++) {
     const s = calY + '-' + pad(calM + 1) + '-' + pad(d), e = ev[s] || [];
-    h += '<div class="day' + (e.length ? ' has' : '') + (e.length >= 3 ? ' many' : '') + (s === t ? ' td' : '') + (s === selDay ? ' sel' : '') + '" data-day="' + s + '">' + d + (e.length ? '<span class="n">' + e.length + ' 次</span>' : '') + '</div>';
+    h += '<div class="day' + (e.length ? ' has' : '') + (e.length >= 3 ? ' many' : '') + (s === t ? ' td' : '') + (s === selDay ? ' sel' : '') + '" data-day="' + s + '">' + d + (e.length ? '<span class="n">' + e.length + ' 篇</span>' : '') + '</div>';
   }
   h += '</div>';
   if (selDay) {
     const e = ev[selDay] || [];
-    h += '<div class="daydetail"><b style="color:var(--navy)">' + cnY(selDay) + '</b>' + (e.length ? e.map(x => { const l = byId[x.id]; return '<div class="e"><b>' + (x.k < 0 ? '<span class="tag late" style="background:var(--red)">背诵</span>' : '<span class="tag mem">复习' + (x.k + 1) + '</span>') + '</b><span>' + (l.book === 3 ? '第三册' : '第四册') + ' 第' + l.n + '课 ' + esc(l.zh) + '</span></div>'; }).join('') : '<div class="e" style="color:var(--muted)">这一天没有记录。</div>') + '</div>';
-  } else h += '<div class="daydetail" style="color:var(--muted)">点某一天，看那天背了、复习了哪些课文。</div>';
+    h += '<div class="daydetail"><b style="color:var(--softi)">' + cnY(selDay) + ' · ' + e.length + ' 篇</b>' + (e.length ? e.map(x => { const l = byId[x.id]; return '<div class="e"><b>' + (x.k < 0 ? '<span class="tag late" style="background:var(--red)">背诵</span>' : x.k === 'p' ? '<span class="tag done">抽背</span>' : '<span class="tag mem">复习' + (x.k + 1) + '</span>') + '</b><span class="en">' + code(l) + ' · ' + esc(l.en) + '</span></div>'; }).join('') : '<div class="e" style="color:var(--muted)">这一天没有记录。</div>') + '</div>';
+  }
   h += '</div></div>';
 
   const ids = LESSONS.filter(l => rec(l.id));
@@ -631,10 +824,12 @@ function renderTrack() {
       const p = plan(l.id);
       let tl = '<span class="m">背诵 ' + cnY(p.m) + '</span>';
       for (let i = 0; i < NREV; i++) {
-        if (p.r[i]) tl += '<span>复习' + (i + 1) + ' ' + cnY(p.r[i]) + '</span>';
+        if (p.r[i]) tl += '<span class="r">复习' + (i + 1) + ' ' + cnY(p.r[i]) + '</span>';
         else tl += '<span class="p">复习' + (i + 1) + ' 计划 ' + cnY(p.due[i]) + '</span>';
       }
-      h += '<div class="hist" data-open="' + l.id + '"><div class="top">' + numBox(l) + '<div class="info">' + titles(l) + '<div class="meta">' + statusMeta(l) + '</div></div></div><div class="tl">' + tl + '</div></div>';
+      const pd = p.mastered ? poolDates(l.id) : [];
+      if (pd.length) tl += '<span class="x">抽背 ' + pd.length + ' 次 · 最近 ' + cnY(pd[pd.length - 1]) + '</span>';
+      h += '<div class="hist" data-open="' + l.id + '"><div class="top">' + numBox(l) + '<div class="info"><div class="t en">' + esc(l.en) + (marks(l.id) ? ' ' + marks(l.id) : '') + '</div><div class="meta">' + statusMeta(l) + '</div></div></div><div class="tl">' + tl + '</div></div>';
     }
     h += '</div>';
   }
@@ -647,10 +842,9 @@ function renderSet() {
   const last = state.log.length ? new Date(state.log[state.log.length - 1].t) : null;
   let h = '<div class="sec"><h2>备份</h2><div class="card set"><h3>导出 / 导入</h3><p>记录只存在这个浏览器里' + (last ? '，最近一次操作：' + fmt(last) + ' ' + pad(last.getHours()) + ':' + pad(last.getMinutes()) : '') + '。建议每周导出一次备份。</p>' +
     '<div class="row"><button class="btn" id="btnExport">导出备份</button><button class="btn ghost" id="btnImport">导入备份</button><button class="btn ghost" id="btnCopy">复制备份文字</button></div>' +
-    '<div id="exportBox" style="margin-top:12px" hidden><p style="font-size:13px">如果手机不能直接下载文件，可以长按下面的文字全选复制，存到备忘录里。导入时也可以把文字粘贴到下面再点“从文字导入”。</p><textarea id="backupText" style="width:100%;height:120px;border:1.5px solid var(--line);border-radius:12px;padding:8px;font-size:12px;background:var(--cream2)"></textarea><button class="btn ghost" id="btnPasteImport" style="margin-top:8px">从文字导入</button></div>' +
     '</div></div>';
   h += '<div class="sec"><h2>使用说明</h2><div class="card help"><h3>复习安排（艾宾浩斯遗忘曲线）</h3><p style="margin:0 0 6px">背完一课点“背完了”，之后按下面的间隔复习，单位是天后：</p><div class="sched">' + IV.map((v, i) => '<span>第' + (i + 1) + '次 +' + v + '</span>').join('') + '</div>' +
-    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>如果某次复习晚了，后面几次从实际复习那天重新往后排，间隔不变。例如第 1 次复习晚了 2 天，第 2 次就排在实际复习后 1 天。</li><li>6 次复习都完成后，显示“已牢记”。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
+    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>如果某次复习晚了，后面几次从实际复习那天重新往后排，间隔不变。例如第 1 次复习晚了 2 天，第 2 次就排在实际复习后 1 天。</li><li>' + NREV + ' 次复习都完成后，课文进入“随机抽背”池。每天从池中按日期随机抽取 10～12 篇（池子不足时全部列出），长短篇幅搭配；硬骨头至少每两天抽到一次，直到取消骨头。抽背点“背完”会记为一次复习，计入累计次数。</li><li>“硬骨头”和“牢记”都是自己的标记：点开课文，在底部打开开关。标了的课文在原来“难”字的位置显示骨头图标或“牢”字。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
     '<div class="note">清除浏览器数据、换浏览器或换手机，记录都会丢失。请不定期点“导出备份”保存一份。</div>' +
     '<p style="margin-top:12px">这是离线工具，不会主动推送提醒。每天打开看一眼“今日任务”就行。</p></div></div>';
   h += '<div class="sec"><h2>其他</h2><div class="card set"><div class="row"><button class="btn ghost" id="btnUndo">撤销上一步</button><button class="btn ghost" id="btnClear" style="color:var(--red)">清空全部记录</button></div></div></div>';
@@ -663,7 +857,8 @@ let sheetId = null;
 function openSheet(id) {
   sheetId = id;
   const l = byId[id], p = plan(id), t = today();
-  let h = '<div class="top">' + numBox(l) + '<div><h3 class="en">' + esc(l.en) + '</h3><div class="zh">' + esc(l.zh) + '</div></div></div><div class="steps">';
+  const cum = cumCount(id);
+  let h = '<div class="top">' + numBox(l) + '<div style="flex:1;min-width:0"><h3 class="en"><span>' + esc(l.en) + '</span>' + (p ? '<span class="cum">累计 ' + cum + '次</span>' : '') + (marks(id) ? marks(id) : '') + '</h3></div></div><div class="steps">';
   if (!p) {
     h += '<div class="step"><div class="k">背</div><div class="m"><b>还没背</b><span>背完后点下面的按钮</span></div></div></div><div class="foot"><button class="btn red" data-mem="' + id + '">背完了</button></div>';
   } else {
@@ -671,17 +866,24 @@ function openSheet(id) {
     let lastDone = NREV - 1; while (lastDone >= 0 && !p.r[lastDone]) lastDone--;
     for (let i = 0; i < NREV; i++) {
       if (p.r[i]) {
-        h += '<div class="step done"><div class="k">' + CHECK.replace('width="18" height="18"', 'width="16" height="16"') + '</div><div class="m"><b>第' + (i + 1) + '次复习</b><span>完成于 ' + cnY(p.r[i]) + (i === lastDone ? ' · <a href="#" data-unrev="' + i + '" style="color:var(--red)">取消</a>' : '') + '</span></div><input type="date" value="' + p.r[i] + '" data-edit="' + i + '"></div>';
+        h += '<div class="step done"><div class="k">' + CHECK.replace('width="18" height="18"', 'width="14" height="14"') + '</div><div class="m"><b>第' + (i + 1) + '次复习</b><span>完成于 ' + cnY(p.r[i]) + (i === lastDone ? ' · <a href="#" data-unrev="' + i + '" style="color:var(--red)">取消</a>' : '') + '</span></div><input type="date" value="' + p.r[i] + '" data-edit="' + i + '"></div>';
       } else {
         const isNext = i === p.nextIdx, late = isNext && p.due[i] < t;
         h += '<div class="step' + (isNext ? ' next' : '') + (late ? ' late' : '') + '"><div class="k">' + (i + 1) + '</div><div class="m"><b>第' + (i + 1) + '次复习</b><span>计划 ' + cnY(p.due[i]) + (late ? ' · 逾期 ' + diff(p.due[i], t) + ' 天' : (isNext && p.due[i] === t ? ' · 今天' : '')) + '</span></div>' +
           (isNext ? '<button class="mini" data-rev="' + id + '">复习完</button>' : '') + '</div>';
       }
     }
+    if (p.mastered) {
+      const pd = poolDates(id), pickedToday = picksFor(t).some(x => x.id === id), doneToday = poolDoneOn(id, t);
+      h += '<div class="step' + (doneToday ? ' done' : pickedToday ? ' next' : '') + '"><div class="k">' + (doneToday ? CHECK.replace('width="18" height="18"', 'width="14" height="14"') : '抽') + '</div><div class="m"><b>随机抽背</b><span>' +
+        (doneToday ? '今天已抽背 · <a href="#" data-unpool="' + id + '" style="color:var(--red)">取消</a>' : pickedToday ? '今天抽到了' : '已入池' + (pd.length ? ' · 已抽背 ' + pd.length + ' 次，最近 ' + cnY(pd[pd.length - 1]) : '')) + '</span></div>' +
+        (pickedToday && !doneToday ? '<button class="mini" data-pool="' + id + '">背完</button>' : '') + '</div>';
+    }
     h += '</div><div class="foot"><button class="btn ghost" data-reset="' + id + '">恢复为未背</button><button class="btn" id="sheetClose">关闭</button></div>';
   }
-  const on = isHard(id);
-  h += '<div class="hrow' + (on ? ' on' : '') + '"><div class="hi">难</div><div class="hm"><b>' + (on ? '难点课文' : '标为难点') + '</b><span>' + (on ? '特别难或还不熟，需要多练' : '特别难、还不熟，需要多练') + '</span></div><button class="sw' + (on ? ' on' : '') + '" data-hard="' + id + '" role="switch" aria-checked="' + on + '" aria-label="难点"></button></div>';
+  const on = isHard(id), fm = isFirm(id);
+  h += '<div class="hrow' + (on ? ' on' : '') + '"><div class="hi">' + BONE + '</div><div class="hm"><b>' + (on ? '硬骨头课文' : '标为硬骨头') + '</b><span>' + (on ? '特别难或还不熟，需要多练' : '特别难、还不熟，需要多练') + '</span></div><button class="sw' + (on ? ' on' : '') + '" data-hard="' + id + '" role="switch" aria-checked="' + on + '" aria-label="标为硬骨头"></button></div>';
+  h += '<div class="hrow lao' + (fm ? ' on' : '') + '"><div class="hi">牢</div><div class="hm"><b>' + (fm ? '已牢记' : '标为牢记') + '</b><span>' + (fm ? '自己觉得已经记得牢了' : '自己觉得已经记得牢了，就打开') + '</span></div><button class="sw' + (fm ? ' on' : '') + '" data-firm="' + id + '" role="switch" aria-checked="' + fm + '" aria-label="标为牢记"></button></div>';
   document.getElementById('sheetBody').innerHTML = h;
   document.getElementById('sheet').classList.add('on');
   document.getElementById('mask').classList.add('on');
@@ -710,7 +912,7 @@ function showTab(t) {
 function render() { renderSummary(); renderToday(); renderLessons(); renderTrack(); renderSet(); bindSet(); }
 
 /* ---------- backup ---------- */
-function backupObj() { return { app: 'nce34-recite', v: 1, exported: new Date().toISOString(), lessons: state.lessons, hard: state.hard || {}, log: state.log }; }
+function backupObj() { return { app: 'nce34-recite', v: 1, exported: new Date().toISOString(), lessons: state.lessons, hard: state.hard || {}, log: state.log, firm: state.firm || {}, pool: state.pool || {} }; }
 function exportBackup() {
   const txt = JSON.stringify(backupObj(), null, 1);
   const name = '新概念背诵备份_' + today() + '.json';
@@ -719,8 +921,7 @@ function exportBackup() {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   } catch (e) {}
-  const box = document.getElementById('exportBox'); box.hidden = false;
-  document.getElementById('backupText').value = txt;
+  openBk(txt);
   toast('已导出备份，如未下载请复制下面的文字', false);
 }
 function importText(txt) {
@@ -734,16 +935,18 @@ function importText(txt) {
   state = st; save(); render();
   toast('已导入 ' + n + ' 课的记录');
 }
+function openBk(txt) { document.getElementById('backupText').value = txt; document.getElementById('bkDlg').classList.add('on'); document.getElementById('bkMask').classList.add('on'); }
+function closeBk() { document.getElementById('bkDlg').classList.remove('on'); document.getElementById('bkMask').classList.remove('on'); }
 function bindSet() {
   const g = id => document.getElementById(id);
   g('btnExport').onclick = exportBackup;
   g('btnImport').onclick = () => g('importFile').click();
   g('btnCopy').onclick = async () => {
     const txt = JSON.stringify(backupObj());
-    g('exportBox').hidden = false; const ta = g('backupText'); ta.value = txt;
-    try { await navigator.clipboard.writeText(txt); toast('备份文字已复制', false); } catch (e) { ta.focus(); ta.select(); toast('请长按下方文字复制', false); }
+    openBk(txt);
+    try { await navigator.clipboard.writeText(txt); toast('备份文字已复制', false); } catch (e) { const ta = g('backupText'); ta.focus(); ta.select(); toast('请长按下方文字复制', false); }
   };
-  g('btnPasteImport').onclick = () => importText(g('backupText').value);
+  g('btnPasteImport').onclick = () => { closeBk(); importText(g('backupText').value); };
   g('btnUndo').onclick = undo;
   g('btnClear').onclick = () => {
     if (!confirm('清空全部背诵记录？建议先导出备份。清空后可以用撤销找回。')) return;
@@ -764,6 +967,9 @@ document.addEventListener('click', e => {
   if (el.dataset.book) { bookTab = +el.dataset.book; renderLessons(); return; }
   if (el.dataset.filter) { filter = el.dataset.filter; renderLessons(); return; }
   if (el.dataset.hard) { toggleHard(el.dataset.hard); return; }
+  if (el.dataset.firm) { toggleFirm(el.dataset.firm); return; }
+  if (el.dataset.pool) { const row = el.closest('.task'); if (row) { row.classList.add('leaving'); setTimeout(() => markPool(el.dataset.pool), 260); } else markPool(el.dataset.pool); return; }
+  if (el.dataset.unpool != null) { e.preventDefault(); unmarkPool(el.dataset.unpool, today()); return; }
   if (el.dataset.mem) { const id = el.dataset.mem; closeSheet(); markMemorized(id); el.classList.add('pop'); return; }
   if (el.dataset.rev) {
     const id = el.dataset.rev, row = el.closest('.task');
@@ -778,9 +984,10 @@ document.addEventListener('click', e => {
   if (el.dataset.day) { selDay = selDay === el.dataset.day ? null : el.dataset.day; renderTrack(); return; }
   if (el.dataset.open) return openSheet(el.dataset.open);
 });
-document.addEventListener('input', e => { if (e.target.id === 'search') { query = e.target.value; renderLessons(); } });
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.edit != null && sheetId) setDate(sheetId, +e.target.dataset.edit, e.target.value); });
 document.getElementById('mask').onclick = closeSheet;
+document.getElementById('bkMask').onclick = closeBk;
+document.getElementById('bkClose').onclick = closeBk;
 document.getElementById('toastUndo').onclick = undo;
 
 // 跨过午夜或回到页面时刷新“今天”
