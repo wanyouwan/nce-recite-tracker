@@ -381,6 +381,8 @@ body.compact .hero h1{font-size:30px}
 .bkdlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(92vw,520px);z-index:51;background:var(--paper);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
 .bkdlg.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
 .bkdlg h3{margin:0 0 6px;font-size:16px;color:var(--softi)}
+.daydetail .e b{flex:none;width:52px}
+.daydetail .dc{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:700;display:inline-block;min-width:3.2em}
 </style>
 </head>
 <body>
@@ -420,8 +422,8 @@ body.compact .hero h1{font-size:30px}
 <script>
 const LESSONS = [[3, 1, "A puma at large", "逃遁的美洲狮"], [3, 2, "Thirteen equals one", "十三等于一"], [3, 3, "An unknown goddess", "无名女神"], [3, 4, "The double life of Alfred Bloggs", "艾尔弗雷德·布洛格斯的双重生活"], [3, 5, "The facts", "确切数字"], [3, 6, "Smash-and-grab", "砸橱窗抢劫"], [3, 7, "Mutilated ladies", "残钞鉴别组"], [3, 8, "A famous monastery", "著名的修道院"], [3, 9, "Flying cats", "飞猫"], [3, 10, "The loss of the Titanic", "“泰坦尼克”号的沉没"], [3, 11, "Not guilty", "无罪"], [3, 12, "Life on a desert island", "荒岛生活"], [3, 13, "‘It’s only me’", "是我，别害怕"], [3, 14, "A noble gangster", "贵族歹徒"], [3, 15, "Fifty pence worth of trouble", "五十便士的麻烦"], [3, 16, "Mary had a little lamb", "玛丽有一头小羔羊"], [3, 17, "The longest suspension bridge in the world", "世界上最长的吊桥"], [3, 18, "Electric currents in modern art", "现代艺术中的电流"], [3, 19, "A very dear cat", "一只贵重的宝贝猫"], [3, 20, "Pioneer pilots", "飞行员的先驱"], [3, 21, "Daniel Mendoza", "丹尼尔·门多萨"], [3, 22, "By heart", "熟记台词"], [3, 23, "One man’s meat is another man’s poison", "各有所爱"], [3, 24, "A skeleton in the cupboard", "“家丑”"], [3, 25, "The Cutty Sark", "“卡蒂萨克”号帆船"], [3, 26, "Wanted: a large biscuit tin", "征购大饼干筒"], [3, 27, "Nothing to sell and nothing to buy", "不卖也不买"], [3, 28, "Five pounds too dear", "五镑也太贵"], [3, 29, "Funny or not?", "是否可笑？"], [3, 30, "The death of a ghost", "幽灵之死"], [3, 31, "A lovable eccentric", "可爱的怪人"], [3, 32, "A lost ship", "一艘沉船"], [3, 33, "A day to remember", "难忘的一天"], [3, 34, "A happy discovery", "幸运的发现"], [3, 35, "Justice was done", "伸张正义"], [3, 36, "A chance in a million", "百万分之一的机遇"], [3, 37, "The Westhaven Express", "威斯特海温快车"], [3, 38, "The first calendar", "最早的日历"], [3, 39, "Nothing to worry about", "不必担心"], [3, 40, "Who’s who", "真假难辨"], [3, 41, "Illusions of pastoral peace", "宁静田园生活的遐想"], [3, 42, "Modern cavemen", "现代洞穴人"], [3, 43, "Fully insured", "全保险"], [3, 44, "Speed and comfort", "又快捷又舒适"], [3, 45, "The power of the press", "新闻报道的威力"], [3, 46, "Do it yourself", "自己动手"], [3, 47, "Too high a price?", "代价太高？"], [3, 48, "The silent village", "沉默的村庄"], [3, 49, "The ideal servant", "理想的仆人"], [3, 50, "New Year resolutions", "新年的决心"], [3, 51, "Predicting the future", "预测未来"], [3, 52, "Mud is mud", "实事求是"], [3, 53, "In the public interest", "为了公众的利益"], [3, 54, "Instinct or cleverness?", "是本能还是机智？"], [3, 55, "From the earth: Greetings", "来自地球的问候"], [3, 56, "Our neighbour, the river", "河流，我们的邻居"], [3, 57, "Back in the old country", "重返故里"], [3, 58, "A spot of bother", "一点儿小麻烦"], [3, 59, "Collecting", "收藏"], [3, 60, "Too early and too late", "太早和太晚"], [4, 1, "Finding fossil man", "发现化石人"], [4, 2, "Spare that spider", "不要伤害蜘蛛"], [4, 3, "Matterhorn man", "马特霍恩山区人"], [4, 4, "Seeing hands", "能看见东西的手"], [4, 5, "Youth", "青年"], [4, 6, "The sporting spirit", "体育的精神"], [4, 7, "Bats", "蝙蝠"], [4, 8, "Trading standards", "贸易标准"], [4, 9, "Royal espionage", "王室谍报活动"], [4, 10, "Silicon valley", "硅谷"], [4, 11, "How to grow old", "如何安度晚年"], [4, 12, "Banks and their customers", "银行和顾客"], [4, 13, "The search for oil", "探寻石油"], [4, 14, "The Butterfly Effect", "蝴蝶效应"], [4, 15, "Secrecy in industry", "工业中的秘密"], [4, 16, "The modern city", "现代城市"], [4, 17, "A man-made disease", "人为的疾病"], [4, 18, "Porpoises", "海豚"], [4, 19, "The stuff of dreams", "话说梦的本质"], [4, 20, "Snake poison", "蛇毒"], [4, 21, "William S. Hart and the early ‘Western’ film", "威廉·S.哈特和早期的“西部”影片"], [4, 22, "Knowledge and progress", "知识和进步"], [4, 23, "Bird flight", "鸟的飞行方法"], [4, 24, "Beauty", "美"], [4, 25, "Non-auditory effects of noise", "噪音的非听觉效应"], [4, 26, "The past life of the earth", "地球上的昔日生命"], [4, 27, "The ‘Vasa’", "“瓦萨”号"], [4, 28, "Patients and doctors", "病人与医生"], [4, 29, "The hovercraft", "气垫船"], [4, 30, "Exploring the sea-floor", "海底勘探"], [4, 31, "The sculptor speaks", "雕塑家的语言"], [4, 32, "Galileo reborn", "伽利略的复生"], [4, 33, "Education", "教育"], [4, 34, "Adolescence", "青春期"], [4, 35, "Space odyssey", "太空探索"], [4, 36, "The cost of government", "政府的开支"], [4, 37, "The process of ageing", "衰老过程"], [4, 38, "Water and the traveller", "水和旅行者"], [4, 39, "What every writer wants", "作家之所需"], [4, 40, "Waves", "海浪"], [4, 41, "Training elephants", "训练大象"], [4, 42, "Recording an earthquake", "记录地震"], [4, 43, "Are there strangers in space?", "宇宙中有外星人吗？"], [4, 44, "Patterns of culture", "文化的模式"], [4, 45, "Of men and galaxies", "人和星系"], [4, 46, "Hobbies", "业余爱好"], [4, 47, "The great escape", "大逃亡"], [4, 48, "Planning a share portfolio", "规划股份投资"]];
 const KEY = 'nce34_recite_v1';
-const IV = [1, 2, 4, 7, 15, 30];          // 从背诵日算的天数
-const GAPS = IV.map((v, i) => i === 0 ? v : v - IV[i - 1]); // 1,1,2,3,8,15
+const IV = [1, 2, 4, 7, 11, 16, 23, 32];  // 从背诵日算的天数（v11：共 8 次复习，32 天内完成）
+const GAPS = IV.map((v, i) => i === 0 ? v : v - IV[i - 1]); // 1,1,2,3,4,5,7,9
 const NREV = IV.length;
 const WC = [273, 260, 254, 250, 248, 249, 261, 252, 245, 249, 278, 258, 253, 251, 267, 252, 248, 252, 252, 248, 339, 357, 357, 357, 366, 340, 347, 362, 356, 365, 343, 360, 359, 359, 360, 373, 362, 336, 359, 362, 526, 517, 517, 510, 388, 539, 480, 541, 516, 530, 456, 515, 462, 519, 512, 491, 536, 518, 508, 586, 224, 282, 271, 283, 306, 239, 276, 266, 265, 284, 277, 263, 280, 254, 259, 245, 318, 369, 362, 354, 312, 309, 333, 318, 431, 425, 419, 413, 349, 415, 356, 405, 410, 396, 336, 405, 522, 360, 427, 332, 563, 666, 610, 644, 569, 617, 659, 382]; // 每课英文词数，用于随机抽背长短搭配
 const byId = {};
@@ -477,13 +479,27 @@ function rec(id) { return state.lessons[id] || null; }
 function plan(id) {
   const r = rec(id);
   if (!r) return null;
-  let anchor = r.m, nextIdx = -1;
+  const t = today();
+  let nextIdx = -1;
+  for (let i = 0; i < NREV; i++) if (!r.r[i] && nextIdx < 0) nextIdx = i;
+  // 下一次到期日 = 背诵日 + 曲线天数；已过期的算今天到期
+  let nextDue = null;
+  if (nextIdx >= 0) {
+    nextDue = addDays(r.m, IV[nextIdx]); if (nextDue < t) nextDue = t;
+    // 不早于上一次实际复习（或背诵）的第二天，避免同一天连续做两次
+    let last = r.m; for (let i = 0; i < nextIdx; i++) if (r.r[i] && r.r[i] > last) last = r.r[i];
+    const after = addDays(last, 1); if (nextDue < after) nextDue = after;
+  }
   const due = [];
   for (let i = 0; i < NREV; i++) {
-    if (r.r[i]) { due.push(null); anchor = r.r[i]; }
-    else { const d = addDays(anchor, GAPS[i]); due.push(d); anchor = d; if (nextIdx < 0) nextIdx = i; }
+    if (r.r[i]) { due.push(null); continue; }
+    if (i === nextIdx) { due.push(nextDue); continue; }
+    // 之后几次：按背诵日 + 曲线天数；若早于下一次到期日，则从下一次到期日按曲线间隔顺延
+    let d = addDays(r.m, IV[i]);
+    if (nextDue) { const proj = addDays(nextDue, IV[i] - IV[nextIdx]); if (d < proj) d = proj; }
+    due.push(d);
   }
-  return { m: r.m, r: r.r, due, nextIdx, mastered: nextIdx < 0, nextDue: nextIdx < 0 ? null : due[nextIdx] };
+  return { m: r.m, r: r.r, due, nextIdx, mastered: nextIdx < 0, nextDue };
 }
 function doneCount(id) { const r = rec(id); return r ? r.r.filter(Boolean).length : 0; }
 
@@ -584,7 +600,7 @@ function streak() {
   while (s.has(d)) { n++; d = addDays(d, -1); }
   return n;
 }
-function p_ok(id) { return !!gradDate(id); }
+function p_ok(id) { return poolDates(id).length > 0; }
 function eventsByDate() {
   const m = {};
   const add = (d, e) => { (m[d] = m[d] || []).push(e); };
@@ -612,6 +628,7 @@ const boneMk = () => '<span class="mk bone" title="硬骨头">' + BONE + '</span
 const laoMk = () => '<span class="mk lao" title="牢记">牢</span>';
 function marks(id) { return (isHard(id) || isFirm(id)) ? '<span class="mks">' + (isHard(id) ? boneMk() : '') + (isFirm(id) ? laoMk() : '') + '</span>' : ''; }
 const code = l => (l.book === 3 ? '三' : '四') + l.n;
+const code2 = l => (l.book === 3 ? '三' : '四') + pad(l.n); // 轨迹日历日列表：课号补足两位
 function numBox(l) { return '<div class="num' + (l.book === 4 ? ' b4' : '') + '"><small>' + (l.book === 3 ? '第三册' : '第四册') + '</small><b>' + l.n + '</b></div>'; }
 function titles(l) { return '<div class="t en">' + esc(l.en) + '</div>'; }
 const CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -811,7 +828,7 @@ function renderTrack() {
   h += '</div>';
   if (selDay) {
     const e = ev[selDay] || [];
-    h += '<div class="daydetail"><b style="color:var(--softi)">' + cnY(selDay) + ' · ' + e.length + ' 篇</b>' + (e.length ? e.map(x => { const l = byId[x.id]; return '<div class="e"><b>' + (x.k < 0 ? '<span class="tag late" style="background:var(--red)">背诵</span>' : x.k === 'p' ? '<span class="tag done">抽背</span>' : '<span class="tag mem">复习' + (x.k + 1) + '</span>') + '</b><span class="en">' + code(l) + ' · ' + esc(l.en) + '</span></div>'; }).join('') : '<div class="e" style="color:var(--muted)">这一天没有记录。</div>') + '</div>';
+    h += '<div class="daydetail"><b style="color:var(--softi)">' + cnY(selDay) + ' · ' + e.length + ' 篇</b>' + (e.length ? e.map(x => { const l = byId[x.id]; return '<div class="e"><b>' + (x.k < 0 ? '<span class="tag late" style="background:var(--red)">背诵</span>' : x.k === 'p' ? '<span class="tag done">抽背</span>' : '<span class="tag mem">复习' + (x.k + 1) + '</span>') + '</b><span class="en"><span class="dc">' + code2(l) + '</span> · ' + esc(l.en) + '</span></div>'; }).join('') : '<div class="e" style="color:var(--muted)">这一天没有记录。</div>') + '</div>';
   }
   h += '</div></div>';
 
@@ -827,7 +844,7 @@ function renderTrack() {
         if (p.r[i]) tl += '<span class="r">复习' + (i + 1) + ' ' + cnY(p.r[i]) + '</span>';
         else tl += '<span class="p">复习' + (i + 1) + ' 计划 ' + cnY(p.due[i]) + '</span>';
       }
-      const pd = p.mastered ? poolDates(l.id) : [];
+      const pd = poolDates(l.id);
       if (pd.length) tl += '<span class="x">抽背 ' + pd.length + ' 次 · 最近 ' + cnY(pd[pd.length - 1]) + '</span>';
       h += '<div class="hist" data-open="' + l.id + '"><div class="top">' + numBox(l) + '<div class="info"><div class="t en">' + esc(l.en) + (marks(l.id) ? ' ' + marks(l.id) : '') + '</div><div class="meta">' + statusMeta(l) + '</div></div></div><div class="tl">' + tl + '</div></div>';
     }
@@ -844,7 +861,7 @@ function renderSet() {
     '<div class="row"><button class="btn" id="btnExport">导出备份</button><button class="btn ghost" id="btnImport">导入备份</button><button class="btn ghost" id="btnCopy">复制备份文字</button></div>' +
     '</div></div>';
   h += '<div class="sec"><h2>使用说明</h2><div class="card help"><h3>复习安排（艾宾浩斯遗忘曲线）</h3><p style="margin:0 0 6px">背完一课点“背完了”，之后按下面的间隔复习，单位是天后：</p><div class="sched">' + IV.map((v, i) => '<span>第' + (i + 1) + '次 +' + v + '</span>').join('') + '</div>' +
-    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>如果某次复习晚了，后面几次从实际复习那天重新往后排，间隔不变。例如第 1 次复习晚了 2 天，第 2 次就排在实际复习后 1 天。</li><li>' + NREV + ' 次复习都完成后，课文进入“随机抽背”池。每天从池中按日期随机抽取 10～12 篇（池子不足时全部列出），长短篇幅搭配；硬骨头至少每两天抽到一次，直到取消骨头。抽背点“背完”会记为一次复习，计入累计次数。</li><li>“硬骨头”和“牢记”都是自己的标记：点开课文，在底部打开开关。标了的课文在原来“难”字的位置显示骨头图标或“牢”字。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
+    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>每次复习按背诵那天往后算：第 1～8 次分别在背诵后第 1、2、4、7、11、16、23、32 天。如果某次到期时没复习，就算今天该复习，之后几次仍按背诵那天往后排。</li><li>' + NREV + ' 次复习都完成后，课文进入“随机抽背”池。每天从池中按日期随机抽取 10～12 篇（池子不足时全部列出），长短篇幅搭配；硬骨头至少每两天抽到一次，直到取消骨头。抽背点“背完”会记为一次复习，计入累计次数。</li><li>“硬骨头”和“牢记”都是自己的标记：点开课文，在底部打开开关。标了的课文在原来“难”字的位置显示骨头图标或“牢”字。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
     '<div class="note">清除浏览器数据、换浏览器或换手机，记录都会丢失。请不定期点“导出备份”保存一份。</div>' +
     '<p style="margin-top:12px">这是离线工具，不会主动推送提醒。每天打开看一眼“今日任务”就行。</p></div></div>';
   h += '<div class="sec"><h2>其他</h2><div class="card set"><div class="row"><button class="btn ghost" id="btnUndo">撤销上一步</button><button class="btn ghost" id="btnClear" style="color:var(--red)">清空全部记录</button></div></div></div>';
