@@ -479,13 +479,12 @@ function rec(id) { return state.lessons[id] || null; }
 function plan(id) {
   const r = rec(id);
   if (!r) return null;
-  const t = today();
   let nextIdx = -1;
   for (let i = 0; i < NREV; i++) if (!r.r[i] && nextIdx < 0) nextIdx = i;
-  // 下一次到期日 = 背诵日 + 曲线天数；已过期的算今天到期
+  // 下一次到期日 = 背诵日 + 曲线天数；已过了到期日还没复习的，保留原到期日，显示为逾期
   let nextDue = null;
   if (nextIdx >= 0) {
-    nextDue = addDays(r.m, IV[nextIdx]); if (nextDue < t) nextDue = t;
+    nextDue = addDays(r.m, IV[nextIdx]);
     // 不早于上一次实际复习（或背诵）的第二天，避免同一天连续做两次
     let last = r.m; for (let i = 0; i < nextIdx; i++) if (r.r[i] && r.r[i] > last) last = r.r[i];
     const after = addDays(last, 1); if (nextDue < after) nextDue = after;
@@ -861,7 +860,7 @@ function renderSet() {
     '<div class="row"><button class="btn" id="btnExport">导出备份</button><button class="btn ghost" id="btnImport">导入备份</button><button class="btn ghost" id="btnCopy">复制备份文字</button></div>' +
     '</div></div>';
   h += '<div class="sec"><h2>使用说明</h2><div class="card help"><h3>复习安排（艾宾浩斯遗忘曲线）</h3><p style="margin:0 0 6px">背完一课点“背完了”，之后按下面的间隔复习，单位是天后：</p><div class="sched">' + IV.map((v, i) => '<span>第' + (i + 1) + '次 +' + v + '</span>').join('') + '</div>' +
-    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>每次复习按背诵那天往后算：第 1～8 次分别在背诵后第 1、2、4、7、11、16、23、32 天。如果某次到期时没复习，就算今天该复习，之后几次仍按背诵那天往后排。</li><li>' + NREV + ' 次复习都完成后，课文进入“随机抽背”池。每天从池中按日期随机抽取 10～12 篇（池子不足时全部列出），长短篇幅搭配；硬骨头至少每两天抽到一次，直到取消骨头。抽背点“背完”会记为一次复习，计入累计次数。</li><li>“硬骨头”和“牢记”都是自己的标记：点开课文，在底部打开开关。标了的课文在原来“难”字的位置显示骨头图标或“牢”字。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
+    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>每次复习按背诵那天往后算：第 1～8 次分别在背诵后第 1、2、4、7、11、16、23、32 天。如果某次到期时没复习，过了那天就显示为逾期，之后几次仍按背诵那天往后排。</li><li>' + NREV + ' 次复习都完成后，课文进入“随机抽背”池。每天从池中按日期随机抽取 10～12 篇（池子不足时全部列出），长短篇幅搭配；硬骨头至少每两天抽到一次，直到取消骨头。抽背点“背完”会记为一次复习，计入累计次数。</li><li>“硬骨头”和“牢记”都是自己的标记：点开课文，在底部打开开关。标了的课文在原来“难”字的位置显示骨头图标或“牢”字。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
     '<div class="note">清除浏览器数据、换浏览器或换手机，记录都会丢失。请不定期点“导出备份”保存一份。</div>' +
     '<p style="margin-top:12px">这是离线工具，不会主动推送提醒。每天打开看一眼“今日任务”就行。</p></div></div>';
   h += '<div class="sec"><h2>其他</h2><div class="card set"><div class="row"><button class="btn ghost" id="btnUndo">撤销上一步</button><button class="btn ghost" id="btnClear" style="color:var(--red)">清空全部记录</button></div></div></div>';
