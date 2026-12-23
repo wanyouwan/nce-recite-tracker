@@ -182,9 +182,9 @@ main{padding:0 16px}
 .seg{display:flex;background:#e8dfcd;border-radius:14px;padding:4px}
 .seg button{flex:1;height:38px;border-radius:11px;font-weight:700;color:#6b5f4c;font-size:15px}
 .seg button.on{background:var(--paper);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.filters{display:flex;flex-wrap:nowrap;gap:4px;margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.filters{display:flex;flex-wrap:nowrap;gap:3px;margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;height:30px;padding:0 7px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);font-size:12px;color:#5d554a;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center}
+.filters button{flex:none;height:29px;padding:0 5.5px;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);font-size:11.5px;color:#5d554a;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center}
 .filters button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .search{margin-top:10px;width:100%;height:42px;border-radius:13px;border:1.5px solid var(--line);background:var(--paper);padding:0 14px;font-size:15px;outline:none;color:var(--ink)}
 .search:focus{border-color:var(--navy)}
@@ -316,8 +316,10 @@ body.compact .hero h1{font-size:30px}
 .mks{display:inline-flex;gap:3px;align-items:center;flex:none}
 .tile.s-late .mk.bone,.tile.s-late .mk.lao{background:#fff;color:var(--red)}
 .glegend .mk{margin-right:4px}
-.filters button .mk{margin-right:3px;padding:1px 2.5px}.filters button .mk svg{width:12px;height:7.5px}
+.filters button .mk{margin-right:2px;padding:1px 2.5px;font-size:9px}.filters button .mk svg{width:11px;height:7px}
 .filters button.hf.on{background:var(--red);border-color:var(--red)}
+.filters button.lf.on{background:var(--lao);border-color:var(--lao)}
+.filters button.lf.on .mk.lao{background:rgba(255,255,255,.22)}
 /* tiles: book tones */
 .tile.b4.s-new{border-color:#ecd2c4}
 .tile.s-mem{color:#173a5c}
@@ -768,8 +770,9 @@ function renderToday() {
 let bookTab = 3, filter = 'all';
 function renderLessons() {
   const hardN = LESSONS.filter(l => l.book === bookTab && isHard(l.id)).length;
+  const firmN = LESSONS.filter(l => l.book === bookTab && isFirm(l.id)).length;
   let h = '<div class="toolbar"><div class="seg"><button data-book="3" class="' + (bookTab === 3 ? 'on' : '') + '">第三册 · 60 课</button><button data-book="4" class="' + (bookTab === 4 ? 'on' : '') + '">第四册 · 48 课</button></div>' +
-    '<div class="filters">' + [['all', '全部'], ['new', '未背'], ['doing', '复习中'], ['due', '待复习'], ['done', '抽背池'], ['hard', boneMk() + '硬骨头']].map(([k, n]) => '<button data-filter="' + k + '" class="' + (k === 'hard' ? 'hf ' : '') + (filter === k ? 'on' : '') + '">' + n + (k === 'hard' && hardN ? '<span class="n">' + hardN + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<div class="filters">' + [['all', '全部'], ['new', '未背'], ['doing', '复习中'], ['due', '待复习'], ['done', '抽背池'], ['hard', boneMk() + '硬骨头'], ['firm', laoMk() + '牢记']].map(([k, n]) => '<button data-filter="' + k + '" class="' + (k === 'hard' ? 'hf ' : k === 'firm' ? 'lf ' : '') + (filter === k ? 'on' : '') + '">' + n + (k === 'hard' && hardN ? '<span class="n">' + hardN + '</span>' : k === 'firm' && firmN ? '<span class="n">' + firmN + '</span>' : '') + '</button>').join('') + '</div>' +
     '</div>';
   const t = today();
   const list = LESSONS.filter(l => l.book === bookTab).filter(l => {
@@ -779,11 +782,12 @@ function renderLessons() {
     if (filter === 'done' && !(p && p.mastered)) return false;
     if (filter === 'due' && !(p && !p.mastered && p.nextDue <= t)) return false;
     if (filter === 'hard' && !isHard(l.id)) return false;
+    if (filter === 'firm' && !isFirm(l.id)) return false;
     return true;
   });
   const all = LESSONS.filter(l => l.book === bookTab), mem = all.filter(l => rec(l.id)).length;
-  h += '<div class="grp"><b>' + (bookTab === 3 ? '第三册' : '第四册') + '</b><span>已背 ' + mem + ' / ' + all.length + (hardN ? ' · 硬骨头 ' + hardN : '') + '</span></div>';
-  if (!list.length) h += '<div class="card"><div class="empty"><p>' + (filter === 'hard' ? '这一册还没有标为硬骨头的课文。点开课文，打开“标为硬骨头”开关即可。' : '这里没有符合条件的课文。') + '</p></div></div>';
+  h += '<div class="grp"><b>' + (bookTab === 3 ? '第三册' : '第四册') + '</b><span>已背 ' + mem + ' / ' + all.length + (hardN ? ' · 硬骨头 ' + hardN : '') + (firmN ? ' · 牢记 ' + firmN : '') + '</span></div>';
+  if (!list.length) h += '<div class="card"><div class="empty"><p>' + (filter === 'hard' ? '这一册还没有标为硬骨头的课文。点开课文，打开“标为硬骨头”开关即可。' : filter === 'firm' ? '这一册还没有标为牢记的课文。点开课文，打开“标为牢记”开关即可。' : '这里没有符合条件的课文。') + '</p></div></div>';
   else {
     h += '<div class="legend glegend"><span><i style="background:#fffdf8;box-shadow:0 0 0 1.5px #d9cdb6 inset"></i>未背</span><span><i style="background:var(--b3);box-shadow:0 0 0 1.5px #9fc2e0 inset"></i>新三已背</span><span><i style="background:var(--b4);box-shadow:0 0 0 1.5px #e8b39c inset"></i>新四已背</span><span><i style="background:var(--yellow)"></i>今天复习</span><span><i style="background:var(--red)"></i>逾期</span><span><i style="background:#e3f1e8;box-shadow:0 0 0 1.5px #8fbf9f inset"></i>抽背池</span><span>' + boneMk() + '硬骨头</span><span>' + laoMk() + '牢记</span></div>';
     h += '<div class="lgrid">';
