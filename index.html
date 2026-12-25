@@ -75,6 +75,7 @@ main{padding:0 16px}
 .sec{margin-top:22px}
 .sec h2{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font-size:18px;font-weight:800;color:var(--navy)}
 .sec h2 .cnt{font-size:12px;font-weight:700;background:var(--navy);color:#fff;border-radius:99px;padding:1px 8px}
+.sec h2 .calsum{font-size:15px;font-weight:800;color:inherit}
 .sec h2 .cnt.late{background:var(--red)}
 .card{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 
@@ -820,7 +821,9 @@ function renderTrack() {
   const t = today();
   if (calY == null) { const d = parse(t); calY = d.getFullYear(); calM = d.getMonth(); }
   const ev = eventsByDate();
-  let h = '<div class="sec"><h2>记忆日历</h2><div class="card cal"><div class="hd"><button data-cal="-1">‹</button><b>' + calY + '年' + (calM + 1) + '月</b><button data-cal="1">›</button></div><div class="grid">';
+  let totalPieces = 0;
+  for (const k in ev) totalPieces += ev[k].length;
+  let h = '<div class="sec"><h2>记忆日历<strong class="calsum">累计背诵篇数 ' + totalPieces + ' 篇</strong></h2><div class="card cal"><div class="hd"><button data-cal="-1">‹</button><b>' + calY + '年' + (calM + 1) + '月</b><button data-cal="1">›</button></div><div class="grid">';
   ['一', '二', '三', '四', '五', '六', '日'].forEach(w => h += '<div class="wd">' + w + '</div>');
   const first = new Date(calY, calM, 1), off = (first.getDay() + 6) % 7, days = new Date(calY, calM + 1, 0).getDate();
   for (let i = 0; i < off; i++) h += '<div></div>';
