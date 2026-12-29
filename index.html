@@ -23,7 +23,7 @@
   --serif:"Times New Roman",Tinos,"Noto Serif",serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;min-height:calc(100dvh + 1px)}
 body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
   -webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
@@ -1018,12 +1018,92 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rend
 
 render(); showTab('today');
 
-if ('serviceWorker' in navigator) {
-  const hadCtrl = !!navigator.serviceWorker.controller; let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl && !reloaded) { reloaded = true; location.reload(); } });
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {}));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
-}
-</script>
+if ('serviceWorker' in navigator) (() => {
+  const sw = navigator.serviceWorker;
+  const started = Date.now();
+  let readyForUpdate = started;
+  let interacted = false;
+  let pending = false;
+  let reloading = false;
+  let hiddenAt = 0;
+  let registration = null;
+  const hadCtrl = !!sw.controller;
+
+  const busy = () => {
+    const a = document.activeElement;
+    if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return true;
+    const dialog = document.getElementById('bkDlg');
+    return !!(dialog && dialog.classList.contains('on'));
+  };
+  ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'input', 'change'].forEach(type =>
+    document.addEventListener(type, () => { interacted = true; }, true));
+
+  function applyUpdate() {
+    if (!pending || reloading || document.hidden || interacted || busy()) return;
+    if (Date.now() - readyForUpdate > 5000) return;
+    try {
+      const k = 'nce_recite_update_reload';
+      const last = Number(sessionStorage.getItem(k) || 0);
+      if (Date.now() - last < 30000) return;
+      sessionStorage.setItem(k, String(Date.now()));
+    } catch (_) {
+      return;
+    }
+    reloading = true;
+    location.reload();
+  }
+
+  function updated() {
+    pending = true;
+    applyUpdate();
+  }
+
+  let sawController = hadCtrl;
+  sw.addEventListener('controllerchange', () => {
+    // First installation does not change the page already displayed.
+    const controlledBefore = sawController;
+    sawController = !!sw.controller || sawController;
+    if (controlledBefore) updated();
+  });
+
+  sw.addEventListener('message', e => {
+    if (e.data && e.data.type === 'recite-updated') updated();
+  });
+
+  function check() {
+    try {
+      const target = sw.controller || (registration && registration.active);
+      if (target) target.postMessage({ type: 'recite-sync' });
+      sw.register('sw.js', { updateViaCache: 'none' }).then(r => {
+        registration = r;
+        const worker = r.active || sw.controller;
+        if (worker) worker.postMessage({ type: 'recite-sync' });
+        return r.update();
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  if (document.readyState === 'complete') check();
+  else window.addEventListener('load', check);
+  window.addEventListener('online', check);
+  window.addEventListener('pageshow', e => { if (e.persisted) check(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      hiddenAt = Date.now();
+      return;
+    }
+    if (hiddenAt && Date.now() - hiddenAt >= 60000 && !busy()) {
+      interacted = false;
+      readyForUpdate = Date.now();
+    }
+    hiddenAt = 0;
+    applyUpdate();
+    check();
+  });
+
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  } catch (_) {}
+})();</script>
 </body>
 </html>
