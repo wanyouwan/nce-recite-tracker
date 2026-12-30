@@ -386,6 +386,12 @@ body.compact .hero h1{font-size:30px}
 .bkdlg h3{margin:0 0 6px;font-size:16px;color:var(--softi)}
 .daydetail .e b{flex:none;width:52px}
 .daydetail .dc{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:700;display:inline-block;min-width:3.2em}
+.sheet .foot.with-boost{gap:8px}
+.sheet .foot.with-boost .btn{min-width:0;padding:0 6px;white-space:nowrap}
+.sheet .foot.with-boost [data-reset]{flex:1.2}
+.tag.boost{background:#fde9e4;color:var(--red-d)}
+.step .mini.boost-cancel{background:var(--cream2);color:var(--red-d);border:1px solid var(--line);flex:none;white-space:nowrap}
+.toast.boost-wide{width:max-content}
 </style>
 </head>
 <body>
@@ -447,7 +453,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const validDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && fmt(parse(s)) === s;
 
 /* ---------- state ---------- */
-function emptyState() { return { v: 1, lessons: {}, hard: {}, log: [], firm: {}, pool: {} }; }
+function emptyState() { return { v: 1, lessons: {}, hard: {}, log: [], firm: {}, pool: {}, boost: {} }; }
 let state = load();
 let undoStack = [];
 function sanitize(o) {
@@ -469,6 +475,17 @@ function sanitize(o) {
     if (!byId[id] || !Array.isArray(o.pool[id])) continue;
     const ds = [...new Set(o.pool[id].filter(validDate))].sort();
     if (ds.length) st.pool[id] = ds;
+  }
+  // 强化背诵（可选，旧数据/旧备份没有时默认为空）
+  if (o.boost && typeof o.boost === 'object' && !Array.isArray(o.boost)) for (const id in o.boost) {
+    if (!byId[id] || !Array.isArray(o.boost[id])) continue;
+    const bs = new Map();
+    for (const x of o.boost[id]) {
+      if (!x || typeof x !== 'object' || !validDate(x.d)) continue;
+      const done = validDate(x.done) ? x.done : null;
+      if (!bs.has(x.d) || (!bs.get(x.d).done && done)) bs.set(x.d, { d: x.d, done });
+    }
+    if (bs.size) st.boost[id] = [...bs.values()].sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
   }
   return st;
 }
@@ -556,7 +573,51 @@ function poolDates(id) { return (state.pool && state.pool[id]) || []; }
 function poolDoneOn(id, d) { return poolDates(id).includes(d); }
 // 进入随机抽背池的日期：第 NREV 次复习完成那天（若之后被取消则不在池中）
 function gradDate(id) { const p = plan(id); return p && p.mastered ? p.r[NREV - 1] : null; }
-function cumCount(id) { const r = rec(id); return r ? 1 + r.r.filter(Boolean).length + poolDates(id).length : 0; }
+function cumCount(id) { const r = rec(id); return r ? 1 + r.r.filter(Boolean).length + poolDates(id).length + boostDatesDone(id).length : 0; }
+
+/* ---------- extra reinforcement ---------- */
+function boosts(id) { return (state.boost && state.boost[id]) || []; }
+function boostDatesDone(id) { return boosts(id).filter(x => x.done).map(x => x.done); }
+function addBoost(id) {
+  if (!rec(id)) return;
+  const t = today();
+  const existing = boosts(id);
+  const added = [addDays(t, 1), addDays(t, 2)].filter(d => !existing.some(x => x.d === d));
+  if (!added.length) { toast('明天和后天都已安排强化', false); return; }
+  snapshot('已安排强化');
+  if (!state.boost) state.boost = {};
+  state.boost[id] = [...existing, ...added.map(d => ({ d, done: null }))].sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  save(); render(); if (sheetId) openSheet(sheetId);
+  toast('已安排强化：' + added.map(cn).join('、')); document.getElementById('toast').classList.add('boost-wide');
+}
+function markBoost(id, d) {
+  if (!rec(id)) return;
+  const x = boosts(id).find(b => b.d === d);
+  if (!x || x.done || x.d > today()) return;
+  snapshot('已完成强化');
+  x.done = today();
+  logEvent('boost', id, { planned: d }); save(); render();
+  if (sheetId) openSheet(sheetId);
+  toast('第' + byId[id].n + '课 强化背诵完成，累计 ' + cumCount(id) + ' 次');
+}
+function cancelBoost(id, d) {
+  const x = boosts(id).find(b => b.d === d);
+  if (!x || x.done) return;
+  snapshot('已取消强化');
+  state.boost[id] = boosts(id).filter(b => b !== x);
+  if (!state.boost[id].length) delete state.boost[id];
+  save(); render(); if (sheetId) openSheet(sheetId);
+  toast('已取消 ' + cn(d) + ' 的强化背诵');
+}
+function boostDue() {
+  const t = today(), out = [];
+  for (const l of LESSONS) {
+    if (!rec(l.id)) continue;
+    for (const b of boosts(l.id)) if (!b.done && b.d <= t) out.push({ l, b, late: diff(b.d, t) });
+  }
+  out.sort((a, b) => b.late - a.late || a.l.idx - b.l.idx);
+  return out;
+}
 function markPool(id) {
   const g = gradDate(id); if (!g) return;
   const d = today(); if (d < g || poolDoneOn(id, d)) return;
@@ -586,7 +647,7 @@ function resetLesson(id) {
   if (!rec(id)) return;
   if (!confirm('把第' + byId[id].n + '课恢复为“未背”？这一课的记录会清掉，可以用撤销找回。')) return;
   snapshot('已恢复为未背');
-  delete state.lessons[id]; if (state.pool) delete state.pool[id]; logEvent('reset', id); save(); render(); closeSheet();
+  delete state.lessons[id]; if (state.pool) delete state.pool[id]; if (state.boost) delete state.boost[id]; logEvent('reset', id); save(); render(); closeSheet();
   toast('第' + byId[id].n + '课 已恢复为未背');
 }
 
@@ -595,6 +656,7 @@ function activityDates() {
   const s = new Set();
   for (const id in state.lessons) { const r = state.lessons[id]; s.add(r.m); r.r.forEach(x => x && s.add(x)); }
   for (const id in (state.pool || {})) if (state.lessons[id]) poolDates(id).forEach(x => s.add(x));
+  for (const id in (state.boost || {})) if (state.lessons[id]) boostDatesDone(id).forEach(x => s.add(x));
   return s;
 }
 function streak() {
@@ -611,6 +673,7 @@ function eventsByDate() {
     add(r.m, { id, k: -1 });
     r.r.forEach((x, i) => { if (x) add(x, { id, k: i }); });
     if (p_ok(id)) poolDates(id).forEach(x => add(x, { id, k: 'p' }));
+    boostDatesDone(id).forEach(x => add(x, { id, k: 'boost' }));
   }
   return m;
 }
@@ -661,7 +724,8 @@ function renderSummary() {
   const t = today();
   const mem = Object.keys(state.lessons).length;
   const mastered = LESSONS.filter(l => { const p = plan(l.id); return p && p.mastered; }).length;
-  const due = dueList(); const late = due.filter(x => x.late > 0).length;
+  const boostsNow = boostDue();
+  const due = dueList().concat(boostsNow); const late = due.filter(x => x.late > 0).length;
   const st = streak();
   const act = activityDates();
   let wk = '';
@@ -720,7 +784,9 @@ function picksFor(d) {
 /* ---------- today ---------- */
 function renderToday() {
   const t = today();
-  const due = dueList();
+  const boostsNow = boostDue();
+  const baseDue = dueList();
+  const due = baseDue.concat(boostsNow);
   let h = '<div class="sec"><h2>今日任务' + (due.length ? '<span class="cnt' + (due.some(x => x.late > 0) ? ' late' : '') + '">' + due.length + '</span>' : '') + '</h2>';
   if (!due.length) {
     const mem = Object.keys(state.lessons).length;
@@ -729,11 +795,17 @@ function renderToday() {
       '<button class="btn" data-go="lessons">' + (mem ? '去背新课文' : '打开课文列表') + '</button></div></div>';
   } else {
     h += '<div class="card">';
-    for (const { l, p, late } of due) {
+    for (const { l, p, late } of baseDue) {
       h += '<div class="task" data-id="' + l.id + '">' + numBox(l) +
         '<div class="info" data-open="' + l.id + '"><div class="t en">' + esc(l.en) + (marks(l.id) ? ' ' + marks(l.id) : '') + '</div><div class="meta"><span>第' + (p.nextIdx + 1) + '次复习 · 应在 ' + cnY(p.nextDue) + '</span>' +
         (late > 0 ? '<span class="tag late">逾期 ' + late + ' 天</span>' : '<span class="tag today">今天</span>') + '</div></div>' +
         '<button class="act rev" data-rev="' + l.id + '">复习完</button></div>';
+    }
+    for (const { l, b, late } of boostsNow) {
+      h += '<div class="task boost-task" data-id="' + l.id + '">' + numBox(l) +
+        '<div class="info" data-open="' + l.id + '"><div class="t en">' + esc(l.en) + (marks(l.id) ? ' ' + marks(l.id) : '') + '</div><div class="meta"><span class="tag boost">强化</span><span>应在 ' + cnY(b.d) + '</span>' +
+        (late > 0 ? '<span class="tag late">逾期 ' + late + ' 天</span>' : '<span class="tag today">今天</span>') + '</div></div>' +
+        '<button class="act rev" data-boost-done="' + l.id + '|' + b.d + '">背完</button></div>';
     }
     h += '</div>';
   }
@@ -759,9 +831,11 @@ function renderToday() {
   for (let k = 1; k <= 3; k++) {
     const d = addDays(t, k);
     const ls = LESSONS.filter(l => { const p = plan(l.id); return p && !p.mastered && p.nextDue === d; });
-    const n3 = ls.filter(l => l.book === 3).length, n4 = ls.length - n3;
-    h += '<div class="d"><div class="l1"><b>' + cn(d) + '</b>，共计' + ls.length + '篇，新三' + n3 + '篇，新四' + n4 + '篇<span class="rel">' + (k === 1 ? '明天' : '') + '</span></div>' +
-      '<div class="l2">' + (ls.length ? ls.map(l => '<em class="c' + l.book + '">' + code(l) + '</em>').join('、') : '<span class="none">没有安排复习</span>') + '</div></div>';
+    const bs3 = LESSONS.filter(l => rec(l.id) && boosts(l.id).some(b => !b.done && b.d === d));
+    const all3 = ls.concat(bs3);
+    const n3 = all3.filter(l => l.book === 3).length, n4 = all3.length - n3;
+    h += '<div class="d"><div class="l1"><b>' + cn(d) + '</b>，共计' + all3.length + '篇，新三' + n3 + '篇，新四' + n4 + '篇<span class="rel">' + (k === 1 ? '明天' : '') + '</span></div>' +
+      '<div class="l2">' + (all3.length ? ls.map(l => '<em class="c' + l.book + '">' + code(l) + '</em>').concat(bs3.map(l => '<em class="c' + l.book + ' boost-up">' + code(l) + ' 强化</em>')).join('、') : '<span class="none">没有安排复习</span>') + '</div></div>';
   }
   h += '</div></div></div>';
   document.getElementById('v-today').innerHTML = h;
@@ -834,7 +908,7 @@ function renderTrack() {
   h += '</div>';
   if (selDay) {
     const e = ev[selDay] || [];
-    h += '<div class="daydetail"><b style="color:var(--softi)">' + cnY(selDay) + ' · ' + e.length + ' 篇</b>' + (e.length ? e.map(x => { const l = byId[x.id]; return '<div class="e"><b>' + (x.k < 0 ? '<span class="tag late" style="background:var(--red)">背诵</span>' : x.k === 'p' ? '<span class="tag done">抽背</span>' : '<span class="tag mem">复习' + (x.k + 1) + '</span>') + '</b><span class="en"><span class="dc">' + code2(l) + '</span> · ' + esc(l.en) + '</span></div>'; }).join('') : '<div class="e" style="color:var(--muted)">这一天没有记录。</div>') + '</div>';
+    h += '<div class="daydetail"><b style="color:var(--softi)">' + cnY(selDay) + ' · ' + e.length + ' 篇</b>' + (e.length ? e.map(x => { const l = byId[x.id]; return '<div class="e"><b>' + (x.k < 0 ? '<span class="tag late" style="background:var(--red)">背诵</span>' : x.k === 'p' ? '<span class="tag done">抽背</span>' : x.k === 'boost' ? '<span class="tag boost">强化</span>' : '<span class="tag mem">复习' + (x.k + 1) + '</span>') + '</b><span class="en"><span class="dc">' + code2(l) + '</span> · ' + esc(l.en) + '</span></div>'; }).join('') : '<div class="e" style="color:var(--muted)">这一天没有记录。</div>') + '</div>';
   }
   h += '</div></div>';
 
@@ -852,6 +926,8 @@ function renderTrack() {
       }
       const pd = poolDates(l.id);
       if (pd.length) tl += '<span class="x">抽背 ' + pd.length + ' 次 · 最近 ' + cnY(pd[pd.length - 1]) + '</span>';
+      const bd = boostDatesDone(l.id).sort();
+      if (bd.length) tl += '<span class="x">强化 ' + bd.length + ' 次 · 最近 ' + cnY(bd[bd.length - 1]) + '</span>';
       h += '<div class="hist" data-open="' + l.id + '"><div class="top">' + numBox(l) + '<div class="info"><div class="t en">' + esc(l.en) + (marks(l.id) ? ' ' + marks(l.id) : '') + '</div><div class="meta">' + statusMeta(l) + '</div></div></div><div class="tl">' + tl + '</div></div>';
     }
     h += '</div>';
@@ -867,7 +943,7 @@ function renderSet() {
     '<div class="row"><button class="btn" id="btnExport">导出备份</button><button class="btn ghost" id="btnImport">导入备份</button><button class="btn ghost" id="btnCopy">复制备份文字</button></div>' +
     '</div></div>';
   h += '<div class="sec"><h2>使用说明</h2><div class="card help"><h3>复习安排（艾宾浩斯遗忘曲线）</h3><p style="margin:0 0 6px">背完一课点“背完了”，之后按下面的间隔复习，单位是天后：</p><div class="sched">' + IV.map((v, i) => '<span>第' + (i + 1) + '次 +' + v + '</span>').join('') + '</div>' +
-    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>每次复习按背诵那天往后算：第 1～8 次分别在背诵后第 1、2、4、7、11、16、23、32 天。如果某次到期时没复习，过了那天就显示为逾期，之后几次仍按背诵那天往后排。</li><li>' + NREV + ' 次复习都完成后，课文进入“随机抽背”池。每天从池中按日期随机抽取 10～12 篇（池子不足时全部列出），长短篇幅搭配；硬骨头至少每两天抽到一次，直到取消骨头。抽背点“背完”会记为一次复习，计入累计次数。</li><li>“硬骨头”和“牢记”都是自己的标记：点开课文，在底部打开开关。标了的课文在原来“难”字的位置显示骨头图标或“牢”字。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
+    '<ul><li>每次复习完点“复习完”，会记下实际日期。</li><li>每次复习按背诵那天往后算：第 1～8 次分别在背诵后第 1、2、4、7、11、16、23、32 天。如果某次到期时没复习，过了那天就显示为逾期，之后几次仍按背诵那天往后排。</li><li>' + NREV + ' 次复习都完成后，课文进入“随机抽背”池。每天从池中按日期随机抽取 10～12 篇（池子不足时全部列出），长短篇幅搭配；硬骨头至少每两天抽到一次，直到取消骨头。抽背点“背完”会记为一次复习，计入累计次数。</li><li>已背课文想多练几次，点开课文再点“强化一下”，明天和后天会各安排一次强化背诵，原有的复习计划不变；没完成的强化可以在同一课详情里取消。</li><li>“硬骨头”和“牢记”都是自己的标记：点开课文，在底部打开开关。标了的课文在原来“难”字的位置显示骨头图标或“牢”字。</li><li>点错了，可以点底部提示里的“撤销”；也可以点课文打开详情，修改日期或取消某次复习。昨天背的今天才记，就把背诵日期改成昨天。</li></ul>' +
     '<div class="note">清除浏览器数据、换浏览器或换手机，记录都会丢失。请不定期点“导出备份”保存一份。</div>' +
     '<p style="margin-top:12px">这是离线工具，不会主动推送提醒。每天打开看一眼“今日任务”就行。</p></div></div>';
   h += '<div class="sec"><h2>其他</h2><div class="card set"><div class="row"><button class="btn ghost" id="btnUndo">撤销上一步</button><button class="btn ghost" id="btnClear" style="color:var(--red)">清空全部记录</button></div></div></div>';
@@ -902,7 +978,16 @@ function openSheet(id) {
         (doneToday ? '今天已抽背 · <a href="#" data-unpool="' + id + '" style="color:var(--red)">取消</a>' : pickedToday ? '今天抽到了' : '已入池' + (pd.length ? ' · 已抽背 ' + pd.length + ' 次，最近 ' + cnY(pd[pd.length - 1]) : '')) + '</span></div>' +
         (pickedToday && !doneToday ? '<button class="mini" data-pool="' + id + '">背完</button>' : '') + '</div>';
     }
-    h += '</div><div class="foot"><button class="btn ghost" data-reset="' + id + '">恢复为未背</button><button class="btn" id="sheetClose">关闭</button></div>';
+    for (const b of boosts(id)) {
+      const isDue = !b.done && b.d <= t, late = isDue && b.d < t;
+      const info = b.done ? cnY(b.d) + ' · 完成于 ' + cnY(b.done) :
+        '计划 ' + cnY(b.d) + (late ? ' · 逾期 ' + diff(b.d, t) + ' 天' : (isDue ? ' · 今天' : ''));
+      h += '<div class="step boost-step' + (b.done ? ' done' : isDue ? ' next' : '') + (late ? ' late' : '') + '"><div class="k">' +
+        (b.done ? CHECK.replace('width="18" height="18"', 'width="14" height="14"') : '强') + '</div><div class="m"><b>强化背诵</b><span>' + info + '</span></div>' +
+        (!b.done ? '<button class="mini boost-cancel" data-boost-cancel="' + id + '|' + b.d + '">取消</button>' : '') +
+        (isDue ? '<button class="mini" data-boost-done="' + id + '|' + b.d + '">背完</button>' : '') + '</div>';
+    }
+    h += '</div><div class="foot with-boost"><button class="btn ghost" data-reset="' + id + '">恢复为未背</button><button class="btn" data-boost="' + id + '">强化一下</button><button class="btn" id="sheetClose">关闭</button></div>';
   }
   const on = isHard(id), fm = isFirm(id);
   h += '<div class="hrow' + (on ? ' on' : '') + '"><div class="hi">' + BONE + '</div><div class="hm"><b>' + (on ? '硬骨头课文' : '标为硬骨头') + '</b><span>' + (on ? '特别难或还不熟，需要多练' : '特别难、还不熟，需要多练') + '</span></div><button class="sw' + (on ? ' on' : '') + '" data-hard="' + id + '" role="switch" aria-checked="' + on + '" aria-label="标为硬骨头"></button></div>';
@@ -916,6 +1001,7 @@ function closeSheet() { sheetId = null; document.getElementById('sheet').classLi
 /* ---------- toast ---------- */
 let toastTimer = null;
 function toast(msg, canUndo = true) {
+  document.getElementById('toast').classList.remove('boost-wide');
   document.getElementById('toastMsg').textContent = msg;
   document.getElementById('toastUndo').style.display = canUndo && undoStack.length ? '' : 'none';
   document.getElementById('toast').classList.add('on');
@@ -935,7 +1021,7 @@ function showTab(t) {
 function render() { renderSummary(); renderToday(); renderLessons(); renderTrack(); renderSet(); bindSet(); }
 
 /* ---------- backup ---------- */
-function backupObj() { return { app: 'nce34-recite', v: 1, exported: new Date().toISOString(), lessons: state.lessons, hard: state.hard || {}, log: state.log, firm: state.firm || {}, pool: state.pool || {} }; }
+function backupObj() { return { app: 'nce34-recite', v: 1, exported: new Date().toISOString(), lessons: state.lessons, hard: state.hard || {}, log: state.log, firm: state.firm || {}, pool: state.pool || {}, boost: state.boost || {} }; }
 function exportBackup() {
   const txt = JSON.stringify(backupObj(), null, 1);
   const name = '新概念背诵备份_' + today() + '.json';
@@ -998,6 +1084,14 @@ document.addEventListener('click', e => {
     const id = el.dataset.rev, row = el.closest('.task');
     if (row) { row.classList.add('leaving'); setTimeout(() => { if (sheetId) closeSheet(); markReview(id); }, 260); }
     else { markReview(id); if (sheetId) openSheet(id); }
+    return;
+  }
+  if (el.dataset.boost) { addBoost(el.dataset.boost); return; }
+  if (el.dataset.boostCancel) { const [id, d] = el.dataset.boostCancel.split('|'); cancelBoost(id, d); return; }
+  if (el.dataset.boostDone) {
+    const [id, d] = el.dataset.boostDone.split('|'), row = el.closest('.task');
+    if (row) { row.classList.add('leaving'); setTimeout(() => { if (sheetId) closeSheet(); markBoost(id, d); }, 260); }
+    else markBoost(id, d);
     return;
   }
   if (el.dataset.unrev != null) { e.preventDefault(); clearReview(sheetId, +el.dataset.unrev); return; }
