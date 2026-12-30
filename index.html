@@ -509,13 +509,26 @@ function plan(id) {
     let last = r.m; for (let i = 0; i < nextIdx; i++) if (r.r[i] && r.r[i] > last) last = r.r[i];
     const after = addDays(last, 1); if (nextDue < after) nextDue = after;
   }
+  // 强化日期不动，同一课的原复习遇到强化就往后顺延；按安排日期判断，完成强化也不会改变计划。
+  // 强化只安排在明天和后天，安排前已经逾期的复习不受影响。
+  const bs = nextIdx >= 0 && state.boost ? state.boost[id] : null;
+  const blocked = bs && bs.length ? new Set(bs.map(b => b.d)) : null;
+  if (blocked && nextDue) while (blocked.has(nextDue)) nextDue = addDays(nextDue, 1);
   const due = [];
+  let shiftedIdx = -1, shiftedDue = null;
   for (let i = 0; i < NREV; i++) {
     if (r.r[i]) { due.push(null); continue; }
     if (i === nextIdx) { due.push(nextDue); continue; }
     // 之后几次：按背诵日 + 曲线天数；若早于下一次到期日，则从下一次到期日按曲线间隔顺延
     let d = addDays(r.m, IV[i]);
     if (nextDue) { const proj = addDays(nextDue, IV[i] - IV[nextIdx]); if (d < proj) d = proj; }
+    if (blocked) {
+      if (shiftedDue) { const proj = addDays(shiftedDue, IV[i] - IV[shiftedIdx]); if (d < proj) d = proj; }
+      if (blocked.has(d)) {
+        while (blocked.has(d)) d = addDays(d, 1);
+        shiftedIdx = i; shiftedDue = d;
+      }
+    }
     due.push(d);
   }
   return { m: r.m, r: r.r, due, nextIdx, mastered: nextIdx < 0, nextDue };

@@ -1,4 +1,4 @@
-const CACHE = 'recite-v20';
+const CACHE = 'recite-v21';
 const BASE = self.registration.scope;
 const PAGE = 'index.html';
 const ASSETS = [PAGE, 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
